@@ -204,13 +204,14 @@
   .delivered li:first-child::before { top: 1.7mm; }
 
   /* ---------- Case study 04: Bose ---------- */
-  .cs-bose .stage { background: radial-gradient(70mm 50mm at 80% 25%, rgba(11,171,232,.13), transparent 70%), radial-gradient(60mm 40mm at 10% 100%, rgba(241,194,23,.10), transparent 70%), var(--n-50); }
-  .cs-bose .hero { grid-template-columns: 138mm minmax(0, 1fr); height: 108mm; }
-  .cs-bose .win.b1 { left: 6mm; top: 9mm; width: 104mm; z-index: 1; }
-  .cs-bose .win.b2 { left: 13mm; top: 55mm; width: 100mm; z-index: 2; }
-  .cs-bose .phone { left: 103mm; top: 18mm; width: 32mm; z-index: 3; }
-  .cs-bose .phone .screen { padding-top: 4.5mm; background: var(--white); }
-  .cs-bose .phone .screen img + img { margin-top: .8mm; }
+  .cs-bose .showcase { position: relative; margin-top: 6.5mm; height: 101mm; border-radius: 3.5mm; overflow: hidden;
+    background: radial-gradient(80mm 50mm at 85% 20%, rgba(11,171,232,.13), transparent 70%), radial-gradient(70mm 40mm at 8% 100%, rgba(241,194,23,.10), transparent 70%), var(--n-50); }
+  .cs-bose .showcase .win { left: 6mm; top: 7.5mm; width: 170mm; }
+  .cs-bose .captions { width: auto; }
+  .cs-bose .markets { display: grid; grid-template-columns: 1fr auto; gap: 1.8mm; align-items: stretch; }
+  .cs-bose .markets .stack { display: grid; grid-template-rows: auto auto; gap: 1.8mm; }
+  .cs-bose .markets img { display: block; width: 100%; height: auto; border-radius: 1.2mm; }
+  .cs-bose .markets .mob { width: 17mm; display: flex; align-items: center; }
 </style>
 </head>
 <body>
@@ -561,64 +562,36 @@
   </header>
 
   <div class="cs-title">
-    <div class="eyebrow">Brand pages for retailers · Design, prototype, production-ready assets</div>
-    <h1>We designed Bose’s pages and visuals to fit six retailers’ websites and their rules</h1>
-    <p class="subtitle">Bose has its own pages and visuals on retailers’ websites across Europe, each with its own formats and, at Currys, strict rules. Sarani designs them within those limits and hands them over production-ready to each retailer’s team.</p>
+    <div class="eyebrow">Product showcase · Design, interactive prototype, production-ready visuals</div>
+    <h1>We designed Bose’s product showcase: every category, every colour, every screen size</h1>
+    <p class="subtitle">Bose presents its whole range, by category and by colour, on a showcase hosted on another company’s platform. Sarani designed the pages within that platform’s rules, with production-ready visuals and an interactive prototype.</p>
   </div>
 
-  <div class="hero">
-    <div class="stage">
-      <div class="win b1">
-        <div class="bar"><i></i><i></i><i></i></div>
-        <img src="assets/bose/bose-joybuy-brandstore-headphones-desktop.jpg" alt="Joybuy brand store banner, desktop">
-      </div>
-      <div class="win b2">
-        <div class="bar"><i></i><i></i><i></i></div>
-        <img src="assets/bose/bose-elkjop-no-hero-desktop.jpg" alt="Elkjøp Norway homepage hero, desktop">
-      </div>
-      <div class="phone">
-        <div class="screen">
-          <span class="island"></span>
-          <img src="assets/bose/bose-joybuy-brandstore-headphones-mobile.jpg" alt="Joybuy banner, mobile version">
-          <img src="assets/bose/bose-elkjop-no-hero-mobile.jpg" alt="Elkjøp Norway hero, mobile version">
-        </div>
-      </div>
-    </div>
-    <div class="thumbs">
-      <figure class="thumb">
-        <div class="img"><img src="assets/bose/bose-currys-uk-homepage-hero-strip.jpg" alt="Currys UK homepage section"></div>
-        <figcaption class="cap">Currys, UK: brand homepage</figcaption>
-      </figure>
-      <figure class="thumb">
-        <div class="img"><img src="assets/bose/bose-webhallen-se-brandpage-header.jpg" alt="Webhallen Sweden brand page header"></div>
-        <figcaption class="cap">Webhallen, Sweden: page header</figcaption>
-      </figure>
-      <figure class="thumb">
-        <div class="img"><img src="assets/bose/bose-bol-branded-shelves.jpg" alt="bol branded shelves"></div>
-        <figcaption class="cap">bol: branded shelves</figcaption>
-      </figure>
+  <div class="showcase">
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <img src="assets/bose/bose-new-featured-showcase-desktop.jpg" alt="Bose product showcase, New and Featured page">
     </div>
   </div>
   <div class="captions">
-    <span><b>Desktop:</b> Joybuy brand store, Elkjøp Norway homepage</span>
-    <span><b>Mobile:</b> the same visuals, recomposed</span>
+    <span><b>The New &amp; Featured page:</b> browse by category or by colour, then each product with its own module and call to action</span>
   </div>
 
   <div class="stats">
     <div class="stat">
       <div class="num">10</div>
-      <div class="lbl">pages designed for Currys UK</div>
-      <div class="sub">6 main pages and 4 colour pages, within Currys’ rules.</div>
+      <div class="lbl">pages designed for the showcase</div>
+      <div class="sub">6 main pages and 4 colour pages, each with product modules and calls to action.</div>
     </div>
     <div class="stat">
-      <div class="num">6</div>
-      <div class="lbl">retailers, each with its own formats</div>
-      <div class="sub">Currys, Webhallen, Elkjøp, Joybuy, bol and Coolblue.</div>
+      <div class="num">3</div>
+      <div class="lbl">screen sizes, set by the platform</div>
+      <div class="sub">Desktop, tablet and mobile. No scripts, no custom fonts, a fixed menu.</div>
     </div>
     <div class="stat">
       <div class="num">5</div>
-      <div class="lbl">countries</div>
-      <div class="sub">The UK, Sweden, Norway, Denmark and the Netherlands.</div>
+      <div class="lbl">European markets</div>
+      <div class="sub">Bose visuals adapted for each market, on desktop and mobile.</div>
     </div>
   </div>
 
@@ -627,21 +600,23 @@
       <h3>Why it’s relevant to your brief</h3>
       <div class="map">
         <div class="head k">Your brief</div><div class="head v">What we did for Bose</div>
-        <div class="k">Faithful simulation</div><div class="v">Designing inside another company’s interface, true to its menus</div>
-        <div class="k">Platform rules</div><div class="v">Currys: no scripts, no custom fonts, a fixed menu, 3 screen sizes</div>
+        <div class="k">Faithful simulation</div><div class="v">Pages designed inside another platform’s interface</div>
+        <div class="k">Platform rules</div><div class="v">No scripts, no custom fonts, a fixed menu, 3 screen sizes</div>
+        <div class="k">Product demo</div><div class="v">Browse by category and colour, a call to action per product</div>
         <div class="k">Clickable prototype</div><div class="v">An interactive prototype, reviewed by Bose’s Creative Director</div>
-        <div class="k">Mobile demo</div><div class="v">Desktop visuals recomposed for mobile, not just cropped</div>
+        <div class="k">Mobile demo</div><div class="v">Visuals recomposed for mobile, not just cropped</div>
       </div>
     </div>
     <div class="panel">
-      <h3>What we delivered</h3>
-      <ul class="delivered">
-        <li>10 page designs for Currys UK</li>
-        <li>Production-ready assets</li>
-        <li>A rule-by-rule feasibility check</li>
-        <li>An interactive prototype</li>
-        <li>Ongoing product updates</li>
-      </ul>
+      <h3>Across Europe</h3>
+      <div class="markets">
+        <div class="stack">
+          <img src="assets/bose/bose-market-norway-desktop.jpg" alt="Bose visual, desktop version">
+          <img src="assets/bose/bose-market-sweden-header.jpg" alt="Bose page header">
+        </div>
+        <div class="mob"><img src="assets/bose/bose-market-norway-mobile.jpg" alt="Bose visual, mobile version"></div>
+      </div>
+      <p>The same Bose visuals, adapted for other European markets.</p>
     </div>
   </div>
 
