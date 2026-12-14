@@ -2,3 +2,5 @@
 tsconfig.tsbuildinfo
 .next/
 node_modules/
+.claude/gradient-backup/
+.claude/settings.gradient.json
