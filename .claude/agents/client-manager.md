@@ -1,7 +1,7 @@
 ---
 name: client-manager
 description: "Gestion projets clients, emails, briefs structurés, revues d'assets, devis, présentations, pitches, coordination client au ton Sarani"
-model: claude-opus-4-6
+model: claude-opus-5-5
 version: "1.0"
 tools:
   - Read
