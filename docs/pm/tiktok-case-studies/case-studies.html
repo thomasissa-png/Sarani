@@ -56,17 +56,16 @@
   .cs-header { display: flex; align-items: center; justify-content: space-between; height: 8mm; }
   .cs-header .left, .cs-header .right { display: flex; align-items: center; gap: 4mm; }
   .logo-sarani { height: 6.4mm; display: block; }
-  .logo-sony { height: 3.1mm; display: block; }
+  .logo-sony { height: 3.6mm; display: block; }
   .cs-label { font-size: 7.5pt; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--n-500); }
   .v-rule { width: .25mm; height: 4.5mm; background: #cfcfcf; }
-  .wordmark { font-size: 10pt; font-weight: 500; letter-spacing: .42em; margin-right: -.42em; }
 
   /* Title */
   .cs-title { margin-top: 6.5mm; }
   .eyebrow { display: flex; align-items: center; gap: 2.2mm; font-size: 7.5pt; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--flame); }
   .eyebrow::before { content: ""; width: 6mm; height: .4mm; background: var(--flame); }
-  h1 { margin-top: 2.6mm; font-size: 26pt; line-height: 1.08; padding-bottom: .5mm; font-weight: 700; letter-spacing: -.02em; max-width: 172mm; }
-  .subtitle { margin-top: 3mm; font-size: 10.5pt; line-height: 1.4; color: var(--n-900); }
+  h1 { margin-top: 2.6mm; font-size: 24pt; line-height: 1.08; padding-bottom: .5mm; font-weight: 700; letter-spacing: -.02em; max-width: 172mm; }
+  .subtitle { margin-top: 3.4mm; font-size: 10pt; line-height: 1.45; max-width: 182mm; text-wrap: pretty; color: var(--n-900); }
   .subtitle b { font-weight: 700; }
 
   /* Footer */
@@ -98,78 +97,63 @@
   .phone .screen img { display: block; width: 100%; height: auto; }
   .phone .island { position: absolute; top: 1.4mm; left: 50%; width: 9mm; height: 2.4mm; transform: translateX(-50%); border-radius: 1.2mm; background: var(--black); z-index: 2; }
 
-  /* ---------- Case study 01 — TEOS ---------- */
-  .hero { display: grid; grid-template-columns: 130mm 1fr; gap: 4mm; height: 77mm; margin-top: 6mm; }
+  /* ---------- Case study 01: Sony ---------- */
+  .hero { display: grid; grid-template-columns: 138mm 1fr; gap: 4mm; height: 98mm; margin-top: 7mm; }
   .stage {
     position: relative;
     border-radius: 3.5mm;
     background:
-      radial-gradient(60mm 45mm at 80% 25%, rgba(11,171,232,.14), transparent 70%),
-      radial-gradient(55mm 35mm at 10% 100%, rgba(11,171,232,.07), transparent 70%),
+      radial-gradient(70mm 50mm at 80% 22%, rgba(11,171,232,.14), transparent 70%),
+      radial-gradient(60mm 40mm at 8% 100%, rgba(11,171,232,.07), transparent 70%),
       var(--n-50);
     overflow: hidden;
   }
-  .stage .laptop { left: 11mm; top: 5.5mm; width: 96mm; }
-  .stage .phone { left: 93mm; top: 12mm; width: 28.5mm; }
+  .stage .laptop { left: 8mm; top: 7mm; width: 115mm; }
+  .stage .phone { left: 101mm; top: 14.5mm; width: 34mm; }
+  .browser .bar .url { font-size: 0; }
 
-  .thumbs { display: grid; grid-template-rows: repeat(3, 1fr); gap: 2.6mm; min-height: 0; }
+  .thumbs { display: grid; grid-template-rows: repeat(3, 1fr); gap: 3mm; min-height: 0; }
   .thumb { display: flex; flex-direction: column; min-height: 0; }
   .thumb .img { flex: 1; min-height: 0; border-radius: 1.8mm; overflow: hidden; border: .25mm solid var(--line); }
   .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
-  .thumb .cap { margin-top: 1.1mm; font-size: 6.8pt; line-height: 1.2; color: var(--n-500); }
-  .thumb .cap b { color: var(--black); font-weight: 500; }
+  .thumb .cap { margin-top: 1.2mm; font-size: 7.2pt; line-height: 1.2; font-weight: 500; }
 
-  .captions { display: flex; justify-content: space-between; width: 130mm; margin-top: 2mm; font-size: 6.8pt; color: var(--n-500); letter-spacing: .02em; }
+  .captions { display: flex; justify-content: space-between; width: 138mm; margin-top: 2mm; font-size: 7.2pt; color: var(--n-500); }
   .captions b { color: var(--black); font-weight: 500; }
 
-  .stats { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 5.5mm; border-top: .4mm solid var(--black); }
-  .stat { padding: 2.6mm 3mm 0 0; }
-  .stat + .stat { padding-left: 3.2mm; border-left: .25mm solid var(--line); }
-  .stat .num { font-size: 21pt; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 7mm; border-top: .4mm solid var(--black); }
+  .stat { padding: 3mm 5mm 0 0; }
+  .stat + .stat { padding-left: 5mm; border-left: .25mm solid var(--line); }
+  .stat .num { font-size: 26pt; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
   .stat .num em { font-style: normal; color: var(--flame); }
-  .stat .lbl { margin-top: 1.4mm; font-size: 7.3pt; line-height: 1.3; color: var(--n-500); }
+  .stat .lbl { margin-top: 1.6mm; font-size: 8.8pt; line-height: 1.3; font-weight: 500; }
+  .stat .sub { margin-top: 1.2mm; font-size: 7.8pt; line-height: 1.4; color: var(--n-500); }
 
-  .cols { display: grid; grid-template-columns: 1fr 1.08fr 1fr; gap: 6.5mm; margin-top: 5.5mm; }
-  .col h3 { display: flex; align-items: center; gap: 1.8mm; font-size: 7.3pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 2.2mm; }
-  .col h3::before { content: ""; width: 1.9mm; height: 1.9mm; border-radius: 50%; background: var(--dot); }
-  .col p { font-size: 8.3pt; line-height: 1.42; color: var(--n-900); }
-  .col p + p { margin-top: 1.8mm; }
-  .chips { display: flex; flex-wrap: wrap; gap: 1mm; margin-top: 2.2mm; }
-  .chips span { font-size: 6.4pt; line-height: 1; padding: .9mm 1.5mm; border-radius: 1mm; background: var(--n-50); color: var(--n-900); }
-  .built { list-style: none; }
-  .built li { display: flex; justify-content: space-between; gap: 2mm; font-size: 7.7pt; line-height: 1.25; padding: .3mm 0; border-bottom: .2mm solid #eeeeee; }
-  .built li:last-child { border-bottom: 0; }
-  .built li span:last-child { color: var(--n-500); white-space: nowrap; font-variant-numeric: tabular-nums; }
-
-  .bottom { display: grid; grid-template-columns: 2.15fr 1fr; gap: 4.5mm; margin-top: 5.5mm; }
-  .relevance { background: var(--black); color: var(--white); border-radius: 3mm; padding: 4.2mm 5mm 3.6mm; }
-  .relevance h3 { font-size: 11pt; font-weight: 700; letter-spacing: -.01em; }
-  .relevance .intro { margin-top: 1.2mm; font-size: 7.8pt; line-height: 1.4; color: #bdbdbd; }
-  .map { margin-top: 2.2mm; display: grid; grid-template-columns: 44mm 1fr; column-gap: 4mm; }
-  .map .grp { grid-column: 1 / -1; font-size: 6.4pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--cerulean); padding: 1.4mm 0 .6mm; }
-  .map .grp:first-child { padding-top: 0; }
-  .map .k, .map .v { font-size: 7.6pt; line-height: 1.3; padding: .6mm 0; border-top: .2mm solid #2a2a2a; }
+  .bottom { display: grid; grid-template-columns: 2.35fr 1fr; gap: 4.5mm; margin-top: 7mm; }
+  .relevance { background: var(--black); color: var(--white); border-radius: 3mm; padding: 5mm 5.5mm 4.6mm; }
+  .relevance h3 { font-size: 12pt; font-weight: 700; letter-spacing: -.01em; }
+  .map { margin-top: 3mm; display: grid; grid-template-columns: 26mm 1fr; column-gap: 4mm; }
+  .map .head { font-size: 6.6pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; padding-bottom: 1.2mm; }
+  .map .head.k { color: var(--cerulean); }
+  .map .head.v { color: #8c8c8c; }
+  .map .k, .map .v { font-size: 8pt; line-height: 1.35; padding: 1mm 0; border-top: .2mm solid #2e2e2e; }
+  .map .head { border-top: 0; }
   .map .k { color: var(--white); font-weight: 500; }
-  .map .v { color: #c9c9c9; }
-  .map .v { position: relative; padding-left: 4mm; }
-  .map .v::before { content: ""; position: absolute; left: 0; top: 50%; width: 2.4mm; height: .3mm; background: var(--flame); }
-  .map .v::after { content: ""; position: absolute; left: 1.45mm; top: 50%; width: 1mm; height: 1mm; border-top: .3mm solid var(--flame); border-right: .3mm solid var(--flame); transform: translateY(-46%) rotate(45deg); }
+  .map .v { color: #cfcfcf; }
 
-  .quote { background: var(--n-50); border-radius: 3mm; padding: 4.6mm 5mm; display: flex; flex-direction: column; }
+  .quote { background: var(--n-50); border-radius: 3mm; padding: 5mm 5mm; display: flex; flex-direction: column; }
   .quote .mark { font-size: 34pt; line-height: .7; font-weight: 700; color: var(--flame); height: 6mm; }
   .quote blockquote { font-size: 11pt; line-height: 1.38; font-weight: 500; letter-spacing: -.005em; text-wrap: pretty; }
-  .quote .who { margin-top: auto; padding-top: 3mm; font-size: 7.3pt; line-height: 1.35; color: var(--n-500); }
-  .quote .who b { display: block; color: var(--black); font-weight: 500; font-size: 7.8pt; }
+  .quote .who { margin-top: auto; padding-top: 3mm; font-size: 7.5pt; line-height: 1.35; color: var(--n-500); }
+  .quote .who b { display: block; color: var(--black); font-weight: 500; font-size: 8pt; }
 </style>
 </head>
 <body>
 
-<!-- ============================================================
-     PAGE 1 — Case study 01 — Sony Professional / TEOS
-     Pages 2–4 (LEGO, Aristocrat, Bose): duplicate this <section>,
-     keep .cs-header / .cs-title / .cs-footer, swap the body blocks.
-     ============================================================ -->
-<section class="page cs-teos" id="case-study-01">
+<!-- PAGE 1: Case study 01, Sony.
+     Pages 2 to 4 (LEGO, Aristocrat, Bose): duplicate this <section>,
+     keep .cs-header / .cs-title / .cs-footer, swap the body blocks. -->
+<section class="page cs-sony" id="case-study-01">
 
   <header class="cs-header">
     <div class="left">
@@ -179,15 +163,13 @@
     </div>
     <div class="right">
       <img class="logo-sony" src="assets/logos/sony-logo.png" alt="Sony">
-      <span class="v-rule"></span>
-      <span class="wordmark">TEOS</span>
     </div>
   </header>
 
   <div class="cs-title">
-    <div class="eyebrow">Interface design &amp; development</div>
-    <h1>Designing and building the control centre for Sony’s workplace platform</h1>
-    <p class="subtitle"><b>Sony</b>, the client. <b>TEOS</b>, the platform. <b>Sarani</b>, the studio behind its interfaces, on web, desktop and mobile.</p>
+    <div class="eyebrow">Software design and development · A multi-year partnership, still ongoing</div>
+    <h1>We designed and built Sony’s workplace software, from web dashboard to mobile app</h1>
+    <p class="subtitle">Companies use this Sony software to control office screens and meeting rooms remotely: what each screen shows, which rooms are booked, what happens automatically. Sarani designed and developed what users see and click.</p>
   </div>
 
   <div class="hero">
@@ -195,8 +177,8 @@
       <div class="laptop">
         <div class="lid">
           <div class="browser">
-            <div class="bar"><i></i><i></i><i></i><span class="url">TEOS Manage</span></div>
-            <img src="assets/teos/teos-av-devices.jpg" alt="TEOS Manage portal, AV Devices list with live status">
+            <div class="bar"><i></i><i></i><i></i><span class="url"></span></div>
+            <img src="assets/teos/teos-av-devices-sony.jpg" alt="Web dashboard: live list of connected devices">
           </div>
         </div>
         <div class="base"></div>
@@ -204,76 +186,58 @@
       <div class="phone">
         <div class="screen">
           <span class="island"></span>
-          <img src="assets/teos/teos-lite-mobile-login.jpg" alt="TEOS Lite mobile app">
+          <img src="assets/teos/teos-lite-mobile-login-sony.jpg" alt="Mobile app">
         </div>
       </div>
     </div>
     <div class="thumbs">
       <figure class="thumb">
-        <div class="img"><img src="assets/teos/teos-automation.jpg" alt="Automation scenario builder"></div>
-        <figcaption class="cap"><b>Automation scenario builder</b></figcaption>
+        <div class="img"><img src="assets/teos/teos-automation-sony.jpg" alt="Step-by-step setup"></div>
+        <figcaption class="cap">Step-by-step setup</figcaption>
       </figure>
       <figure class="thumb">
-        <div class="img"><img src="assets/teos/teos-room-statistics.jpg" alt="Room statistics dashboard"></div>
-        <figcaption class="cap"><b>Room statistics dashboard</b></figcaption>
+        <div class="img"><img src="assets/teos/teos-room-statistics-sony.jpg" alt="Statistics and reporting"></div>
+        <figcaption class="cap">Statistics and reporting</figcaption>
       </figure>
       <figure class="thumb">
-        <div class="img"><img src="assets/teos/teos-signage-edit.jpg" alt="Signage editor"></div>
-        <figcaption class="cap"><b>Signage editor</b></figcaption>
+        <div class="img"><img src="assets/teos/teos-signage-edit-sony.jpg" alt="Content editor with preview"></div>
+        <figcaption class="cap">Content editor with preview</figcaption>
       </figure>
     </div>
   </div>
-  <div class="stats">
-    <div class="stat"><div class="num">10</div><div class="lbl">interfaces and products delivered</div></div>
-    <div class="stat"><div class="num">3</div><div class="lbl">surfaces: web, desktop and mobile</div></div>
-    <div class="stat"><div class="num">8</div><div class="lbl">core modules in the TEOS Manage portal</div></div>
-    <div class="stat"><div class="num">2020</div><div class="lbl">start of the partnership, still active in 2026</div></div>
-    <div class="stat"><div class="num">550<em>+</em></div><div class="lbl">companies run TEOS today</div></div>
+  <div class="captions">
+    <span><b>Web dashboard:</b> every connected device, with its live status</span>
+    <span><b>Mobile app</b></span>
   </div>
 
-  <div class="cols">
-    <div class="col" style="--dot: var(--flame)">
-      <h3>The platform</h3>
-      <p>Sony’s workplace management software: one web console to run an organisation’s screens, meeting rooms, desks, signage and reception.</p>
-      <div class="chips">
-        <span>Global Overview</span><span>Server Management</span><span>Site Management</span><span>Administration</span><span>Workplace Solutions</span><span>Schedules and Alarms</span><span>Content Creation</span><span>Media and Data</span>
-      </div>
+  <div class="stats">
+    <div class="stat">
+      <div class="num">30<em>+</em></div>
+      <div class="lbl">screens designed and built for the control dashboard</div>
+      <div class="sub">From the live device list to booking statistics and automatic actions.</div>
     </div>
-    <div class="col" style="--dot: var(--cerulean)">
-      <h3>What we built</h3>
-      <ul class="built">
-        <li><span>TEOS Manage web portal (TEOS 3.0)</span><span>2021</span></li>
-        <li><span>TEOS Lite, desktop and mobile</span><span>2022</span></li>
-        <li><span>TEOS Meet</span><span>2022</span></li>
-        <li><span>TEOS Service app</span><span>2022</span></li>
-        <li><span>BRAVIA Management by TEOS</span><span>2022–23</span></li>
-        <li><span>TEOS Web Store</span><span>2023</span></li>
-        <li><span>ISE 2023 landing page</span><span>2023</span></li>
-        <li><span>BRAVIA Supervisor web page</span><span>2023</span></li>
-        <li><span>TEOS Employee App</span><span></span></li>
-        <li><span>TEOS Connect, mobile</span><span></span></li>
-      </ul>
+    <div class="stat">
+      <div class="num">10</div>
+      <div class="lbl">products delivered across web, desktop and mobile</div>
+      <div class="sub">A web dashboard, desktop and mobile apps, an online store, web pages for trade shows and products.</div>
     </div>
-    <div class="col" style="--dot: var(--lemon)">
-      <h3>Where it runs today</h3>
-      <p>The platform behind these interfaces runs in 550+ companies, including Capgemini, Netflix, Siemens, Suzuki and Nestlé, on professional Sony BRAVIA displays.</p>
-      <p>TEOS is now marketed by TEOS Solutions. Our partnership began in 2020, and we are still producing for TEOS in 2026, from its AV Tech Summit stand to its brochures.</p>
+    <div class="stat">
+      <div class="num">550<em>+</em></div>
+      <div class="lbl">companies use the software today</div>
+      <div class="sub">Including Capgemini, Netflix, Siemens, Suzuki and Nestlé.</div>
     </div>
   </div>
 
   <div class="bottom">
     <div class="relevance">
       <h3>Why it’s relevant to your brief</h3>
-      <p class="intro">We have already designed and built every one of these patterns in TEOS.</p>
       <div class="map">
-        <div class="grp">TTAM Microsite</div>
-        <div class="k">Ads Manager-style navigation</div><div class="v">8-module sidebar console</div>
-        <div class="k">Campaign setup stepper</div><div class="v">Scenario builder: conditions, then actions</div>
-        <div class="k">Forms and previews</div><div class="v">Signage editor: settings beside a preview</div>
-        <div class="k">Reporting</div><div class="v">8 statistics dashboards</div>
-        <div class="k">Presenter Mode console</div><div class="v">AV device list: live on/off status, remote control</div>
-        <div class="grp">Interactive Product Demo</div>
-        <div class="k">Mobile-first experience</div><div class="v">TEOS Lite and TEOS Connect mobile apps</div>
+        <div class="head k">Your brief</div><div class="head v">What we built for Sony</div>
+        <div class="k">Ads Manager</div><div class="v">A dense web dashboard: side menu, tables, forms, live data</div>
+        <div class="k">Campaign setup</div><div class="v">Step-by-step setup: conditions first, then actions</div>
+        <div class="k">Reporting</div><div class="v">Statistics pages with charts, key figures and a PDF export</div>
+        <div class="k">Presenter Mode</div><div class="v">A live list of connected devices: on/off status, remote control</div>
+        <div class="k">Mobile demo</div><div class="v">Mobile apps, designed and built alongside the dashboard</div>
       </div>
     </div>
     <div class="quote">
@@ -285,7 +249,7 @@
 
   <footer class="cs-footer">
     <span class="site">sarani.studio</span>
-    <span>Sony · TEOS</span>
+    <span>Case study 01 · Sony</span>
     <span>01 / 04</span>
   </footer>
 </section>
