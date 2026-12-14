@@ -152,6 +152,62 @@
   .quote blockquote { font-size: 11pt; line-height: 1.38; font-weight: 500; letter-spacing: -.005em; text-wrap: pretty; }
   .quote .who { margin-top: auto; padding-top: 3mm; font-size: 7.5pt; line-height: 1.35; color: var(--n-500); }
   .quote .who b { display: block; color: var(--black); font-weight: 500; font-size: 8pt; }
+
+  /* ---------- Shared additions for pages 2 to 4 ---------- */
+  .logo-lego { height: 8.4mm; display: block; }
+  .logo-bose { height: 3.4mm; display: block; }
+  .logo-word { font-size: 10.5pt; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+  .win { position: absolute; border-radius: 1.6mm; overflow: hidden; background: var(--white); box-shadow: 0 2.5mm 6mm -1.5mm rgba(0,0,0,.28), 0 0 0 .25mm rgba(0,0,0,.06); }
+  .win .bar { height: 3.6mm; background: #ebebeb; display: flex; align-items: center; padding: 0 1.6mm; gap: .9mm; }
+  .win .bar i { width: 1.1mm; height: 1.1mm; border-radius: 50%; display: block; background: #c9c9c9; }
+  .win .bar i:nth-child(1) { background: #ff5f57; }
+  .win .bar i:nth-child(2) { background: #febc2e; }
+  .win .bar i:nth-child(3) { background: #28c840; }
+  .win img { display: block; width: 100%; height: auto; }
+  .side-visual { display: flex; flex-direction: column; min-height: 0; }
+  .side-visual .frame { flex: 1; min-height: 0; border-radius: 2mm; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .side-visual .cap { margin-top: 1.4mm; font-size: 7.2pt; line-height: 1.3; font-weight: 500; }
+  .side-visual .cap span { display: block; font-weight: 400; color: var(--n-500); }
+  .panel { background: var(--n-50); border-radius: 3mm; padding: 5mm; display: flex; flex-direction: column; }
+  .panel h3 { font-size: 7.3pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 2.4mm; }
+  .panel .pic { border-radius: 1.6mm; overflow: hidden; }
+  .panel .pic img { display: block; width: 100%; height: auto; }
+  .panel p { margin-top: 2.4mm; font-size: 7.8pt; line-height: 1.4; color: var(--n-900); }
+
+  /* ---------- Case study 02: LEGO ---------- */
+  .cs-lego .stage { background: radial-gradient(70mm 50mm at 75% 25%, rgba(241,194,23,.16), transparent 70%), radial-gradient(60mm 40mm at 10% 100%, rgba(11,171,232,.08), transparent 70%), var(--n-50); }
+  .cs-lego .win.w1 { left: 6mm; top: 5mm; width: 46mm; z-index: 1; }
+  .cs-lego .win.w2 { left: 43mm; top: 12mm; width: 54mm; z-index: 2; }
+  .cs-lego .hero { grid-template-columns: 138mm minmax(0, 1fr); height: 99mm; }
+  .cs-lego .win.w1 { top: 7mm; }
+  .cs-lego .win.w2 { top: 15mm; }
+  .cs-lego .phone { left: 100mm; top: 14mm; width: 35mm; z-index: 3; }
+  .cs-lego .rollup { position: relative; background: #1c3767; }
+  .cs-lego .rollup img { position: absolute; top: 0; left: 50%; height: 100%; width: auto; transform: translateX(-50%); }
+
+  /* ---------- Case study 03: Aristocrat ---------- */
+  .logo-aristocrat { height: 6.2mm; display: block; }
+  .cs-arist .stage { background: radial-gradient(70mm 50mm at 78% 25%, rgba(218,81,38,.12), transparent 70%), radial-gradient(60mm 40mm at 10% 100%, rgba(11,171,232,.07), transparent 70%), var(--n-50); }
+  .cs-arist .hero { grid-template-columns: 138mm minmax(0, 1fr); height: 95mm; }
+  .cs-arist .browser img { aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
+  .cs-arist .stage .laptop { left: 8mm; top: 8mm; width: 115mm; }
+  .cs-arist .stage .phone { left: 101mm; top: 12mm; width: 33mm; }
+  .cs-arist .phone .screen { height: 68mm; }
+  .cs-arist .phone .screen img { height: 100%; object-fit: cover; object-position: top; }
+  .delivered { list-style: none; }
+  .delivered li { position: relative; padding: 1.5mm 0 1.5mm 4mm; font-size: 8pt; line-height: 1.35; border-top: .2mm solid var(--line); }
+  .delivered li:first-child { border-top: 0; padding-top: 0; }
+  .delivered li::before { content: ""; position: absolute; left: 0; top: 3.2mm; width: 2mm; height: .35mm; background: var(--flame); }
+  .delivered li:first-child::before { top: 1.7mm; }
+
+  /* ---------- Case study 04: Bose ---------- */
+  .cs-bose .stage { background: radial-gradient(70mm 50mm at 80% 25%, rgba(11,171,232,.13), transparent 70%), radial-gradient(60mm 40mm at 10% 100%, rgba(241,194,23,.10), transparent 70%), var(--n-50); }
+  .cs-bose .hero { grid-template-columns: 138mm minmax(0, 1fr); height: 108mm; }
+  .cs-bose .win.b1 { left: 6mm; top: 9mm; width: 104mm; z-index: 1; }
+  .cs-bose .win.b2 { left: 13mm; top: 55mm; width: 100mm; z-index: 2; }
+  .cs-bose .phone { left: 103mm; top: 18mm; width: 32mm; z-index: 3; }
+  .cs-bose .phone .screen { padding-top: 4.5mm; background: var(--white); }
+  .cs-bose .phone .screen img + img { margin-top: .8mm; }
 </style>
 </head>
 <body>
@@ -284,6 +340,310 @@
     <span class="site">sarani.studio</span>
     <span>Case study 01 · Sony</span>
     <span>01 / 04</span>
+  </footer>
+</section>
+
+<!-- PAGE 2: Case study 02, LEGO. -->
+<section class="page cs-lego" id="case-study-02">
+
+  <header class="cs-header">
+    <div class="left">
+      <img class="logo-sarani" src="assets/logos/sarani-logo-black.png" alt="Sarani">
+      <span class="v-rule"></span>
+      <span class="cs-label">Case study 02</span>
+    </div>
+    <div class="right">
+      <img class="logo-lego" src="assets/logos/lego-logo.png" alt="LEGO">
+    </div>
+  </header>
+
+  <div class="cs-title">
+    <div class="eyebrow">Campaign website, landing pages and live event screens</div>
+    <h1>From a QR code in store to live screens on the Champs-Élysées</h1>
+    <p class="subtitle">LEGO held a giant building tournament on the Champs-Élysées in Paris. Sarani designed the campaign website and its landing pages, built them with LEGO’s team, and created the key visual and the screens shown live on the day.</p>
+  </div>
+
+  <div class="hero">
+    <div class="stage">
+      <div class="win w1">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <img src="assets/lego/lego-landing-inscription-desktop.jpg" alt="Sign-up landing page">
+      </div>
+      <div class="win w2">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <img src="assets/lego/lego-landing-evenement-desktop.jpg" alt="Event landing page">
+      </div>
+      <div class="phone">
+        <div class="screen">
+          <span class="island"></span>
+          <img src="assets/lego/lego-key-visual-9x16.jpg" alt="Vertical 9:16 key visual">
+        </div>
+      </div>
+    </div>
+    <div class="side-visual">
+      <div class="frame rollup"><img src="assets/lego/lego-rollup-qr-code.jpg" alt="In-store roll-up with a QR code"></div>
+      <div class="cap">QR code on print<span>Scanned in store, it opens the sign-up on the phone.</span></div>
+    </div>
+  </div>
+  <div class="captions">
+    <span><b>Two landing pages:</b> discover the event, then sign up</span>
+    <span><b>Vertical key visual</b>, 9:16</span>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="num">250<em>+</em></div>
+      <div class="lbl">teams in the tournament</div>
+      <div class="sub">Sign-up ran online through a three-step journey: build, photograph, submit.</div>
+    </div>
+    <div class="stat">
+      <div class="num">13</div>
+      <div class="lbl">different screens for the live event</div>
+      <div class="sub">Welcome, rules for each round, countdowns, final and congratulations.</div>
+    </div>
+    <div class="stat">
+      <div class="num">9</div>
+      <div class="lbl">key visual formats, vertical 9:16 first</div>
+      <div class="sub">A phone-screen vertical with a safe zone, plus portrait, landscape and print.</div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="relevance">
+      <h3>Why it’s relevant to your brief</h3>
+      <div class="map">
+        <div class="head k">Your brief</div><div class="head v">What we built for LEGO</div>
+        <div class="k">QR code entry</div><div class="v">A QR code on print, opening the sign-up on the phone</div>
+        <div class="k">Microsite</div><div class="v">A two-page campaign site: discover the event, then sign up</div>
+        <div class="k">Guided flow</div><div class="v">A three-step journey with a countdown and a call to action</div>
+        <div class="k">Presenter Mode</div><div class="v">A sequence of screens shown during a live event, round after round</div>
+        <div class="k">Mobile demo</div><div class="v">Visuals designed vertical first, for a phone screen</div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Live event screens</h3>
+      <div class="pic"><img src="assets/lego/lego-ecrans-evenement-sequence.jpg" alt="Four of the screens shown during the event"></div>
+      <p>Four of the 13 screens shown in sequence during the tournament: welcome, a round’s rules, the next-round countdown, congratulations.</p>
+    </div>
+  </div>
+
+  <footer class="cs-footer">
+    <span class="site">sarani.studio</span>
+    <span>Case study 02 · LEGO</span>
+    <span>02 / 04</span>
+  </footer>
+</section>
+
+<!-- PAGE 3: Case study 03, Aristocrat. -->
+<section class="page cs-arist" id="case-study-03">
+
+  <header class="cs-header">
+    <div class="left">
+      <img class="logo-sarani" src="assets/logos/sarani-logo-black.png" alt="Sarani">
+      <span class="v-rule"></span>
+      <span class="cs-label">Case study 03</span>
+    </div>
+    <div class="right">
+      <img class="logo-aristocrat" src="assets/logos/aristocrat-logo.png" alt="Aristocrat Gaming">
+    </div>
+  </header>
+
+  <div class="cs-title">
+    <div class="eyebrow">Interactive product catalogue · Designed and built by Sarani</div>
+    <h1>We designed and built Aristocrat’s interactive catalogue, adapted to each of 8 countries</h1>
+    <p class="subtitle">Aristocrat Gaming’s catalogue presents its gaming machines to casino operators in 8 Asian countries. Visitors pick a country, filter by machine and open each game with its video. Sarani designed and built the whole site.</p>
+  </div>
+
+  <div class="hero">
+    <div class="stage">
+      <div class="laptop">
+        <div class="lid">
+          <div class="browser">
+            <div class="bar"><i></i><i></i><i></i><span class="url"></span></div>
+            <img src="assets/aristocrat/aristocrat-country-filter-desktop.jpg" alt="Country catalogue with machine filter">
+          </div>
+        </div>
+        <div class="base"></div>
+      </div>
+      <div class="phone">
+        <div class="screen">
+          <span class="island"></span>
+          <img src="assets/aristocrat/aristocrat-game-detail-mobile.jpg" alt="Game page on mobile, with its video">
+        </div>
+      </div>
+    </div>
+    <div class="thumbs">
+      <figure class="thumb">
+        <div class="img"><img src="assets/aristocrat/aristocrat-home-desktop.jpg" alt="Home page"></div>
+        <figcaption class="cap">Home: four ways in</figcaption>
+      </figure>
+      <figure class="thumb">
+        <div class="img"><img src="assets/aristocrat/aristocrat-countries-desktop.jpg" alt="Country selection"></div>
+        <figcaption class="cap">Step 1: choose one of 8 countries</figcaption>
+      </figure>
+      <figure class="thumb">
+        <div class="img"><img src="assets/aristocrat/aristocrat-cabinets-desktop.jpg" alt="The machines"></div>
+        <figcaption class="cap">Machines, with key features</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="captions">
+    <span><b>Step 2:</b> the country’s games, filtered by machine</span>
+    <span><b>Step 3:</b> the game page, on mobile</span>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="num">8</div>
+      <div class="lbl">countries, each with its own catalogue</div>
+      <div class="sub">8, 7 or 5 games depending on the market, then filtered by machine.</div>
+    </div>
+    <div class="stat">
+      <div class="num">21</div>
+      <div class="lbl">pages built from 7 templates</div>
+      <div class="sub">Home, countries, games, machines and contact, plus one page per country and per game.</div>
+    </div>
+    <div class="stat">
+      <div class="num">8</div>
+      <div class="lbl">product videos, one per game page</div>
+      <div class="sub">23 games and 4 machines presented across the catalogue.</div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="relevance">
+      <h3>Why it’s relevant to your brief</h3>
+      <div class="map">
+        <div class="head k">Your brief</div><div class="head v">What we built for Aristocrat</div>
+        <div class="k">Product demo</div><div class="v">A catalogue you explore, instead of a brochure you read</div>
+        <div class="k">Guided flow</div><div class="v">Three steps: country, machine, game, with a way back at each</div>
+        <div class="k">Switching scenarios</div><div class="v">Content that changes with the country and the machine chosen</div>
+        <div class="k">Video ad formats</div><div class="v">A video at the top of every game page</div>
+        <div class="k">Mobile demo</div><div class="v">The same journey on desktop and mobile, nothing to install</div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>What we delivered</h3>
+      <ul class="delivered">
+        <li>Every page designed, desktop and mobile</li>
+        <li>The whole site built, and live</li>
+        <li>8 country catalogues set up</li>
+        <li>8 game videos built in</li>
+        <li>One navigation for every screen</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer class="cs-footer">
+    <span class="site">sarani.studio</span>
+    <span>Case study 03 · Aristocrat</span>
+    <span>03 / 04</span>
+  </footer>
+</section>
+
+<!-- PAGE 4: Case study 04, Bose. -->
+<section class="page cs-bose" id="case-study-04">
+
+  <header class="cs-header">
+    <div class="left">
+      <img class="logo-sarani" src="assets/logos/sarani-logo-black.png" alt="Sarani">
+      <span class="v-rule"></span>
+      <span class="cs-label">Case study 04</span>
+    </div>
+    <div class="right">
+      <img class="logo-bose" src="assets/logos/bose-logo.png" alt="Bose">
+    </div>
+  </header>
+
+  <div class="cs-title">
+    <div class="eyebrow">Brand pages for retailers · Design, prototype, production-ready assets</div>
+    <h1>We designed Bose’s pages and visuals to fit six retailers’ websites and their rules</h1>
+    <p class="subtitle">Bose has its own pages and visuals on retailers’ websites across Europe, each with its own formats and, at Currys, a strict rulebook. Sarani designs them within those limits and delivers them production-ready, for each retailer’s team to put online.</p>
+  </div>
+
+  <div class="hero">
+    <div class="stage">
+      <div class="win b1">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <img src="assets/bose/bose-joybuy-brandstore-headphones-desktop.jpg" alt="Joybuy brand store banner, desktop">
+      </div>
+      <div class="win b2">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <img src="assets/bose/bose-elkjop-no-hero-desktop.jpg" alt="Elkjøp Norway homepage hero, desktop">
+      </div>
+      <div class="phone">
+        <div class="screen">
+          <span class="island"></span>
+          <img src="assets/bose/bose-joybuy-brandstore-headphones-mobile.jpg" alt="Joybuy banner, mobile version">
+          <img src="assets/bose/bose-elkjop-no-hero-mobile.jpg" alt="Elkjøp Norway hero, mobile version">
+        </div>
+      </div>
+    </div>
+    <div class="thumbs">
+      <figure class="thumb">
+        <div class="img"><img src="assets/bose/bose-currys-uk-homepage-hero-strip.jpg" alt="Currys UK homepage section"></div>
+        <figcaption class="cap">Currys, UK: brand homepage</figcaption>
+      </figure>
+      <figure class="thumb">
+        <div class="img"><img src="assets/bose/bose-webhallen-se-brandpage-header.jpg" alt="Webhallen Sweden brand page header"></div>
+        <figcaption class="cap">Webhallen, Sweden: page header</figcaption>
+      </figure>
+      <figure class="thumb">
+        <div class="img"><img src="assets/bose/bose-bol-branded-shelves.jpg" alt="bol branded shelves"></div>
+        <figcaption class="cap">bol: branded shelves</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="captions">
+    <span><b>Desktop:</b> Joybuy brand store, Elkjøp Norway homepage</span>
+    <span><b>Mobile:</b> the same visuals, recomposed</span>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="num">10</div>
+      <div class="lbl">pages designed for Currys UK</div>
+      <div class="sub">6 main pages and 4 colour pages, within Currys’ rules.</div>
+    </div>
+    <div class="stat">
+      <div class="num">6</div>
+      <div class="lbl">retailers, each with its own formats</div>
+      <div class="sub">Currys, Webhallen, Elkjøp, Joybuy, bol and Coolblue.</div>
+    </div>
+    <div class="stat">
+      <div class="num">5</div>
+      <div class="lbl">countries</div>
+      <div class="sub">The UK, Sweden, Norway, Denmark and the Netherlands.</div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="relevance">
+      <h3>Why it’s relevant to your brief</h3>
+      <div class="map">
+        <div class="head k">Your brief</div><div class="head v">What we did for Bose</div>
+        <div class="k">Faithful simulation</div><div class="v">Designing inside another company’s interface, true to its menus</div>
+        <div class="k">Platform rules</div><div class="v">Currys: no scripts, no custom fonts, a fixed menu, 3 screen sizes</div>
+        <div class="k">Clickable prototype</div><div class="v">An interactive prototype, reviewed by Bose’s Creative Director</div>
+        <div class="k">Mobile demo</div><div class="v">Desktop visuals recomposed for mobile, not just cropped</div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>What we delivered</h3>
+      <ul class="delivered">
+        <li>10 page designs for Currys UK</li>
+        <li>Production-ready assets</li>
+        <li>A rule-by-rule feasibility check</li>
+        <li>An interactive prototype</li>
+        <li>Ongoing product updates</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer class="cs-footer">
+    <span class="site">sarani.studio</span>
+    <span>Case study 04 · Bose</span>
+    <span>04 / 04</span>
   </footer>
 </section>
 
