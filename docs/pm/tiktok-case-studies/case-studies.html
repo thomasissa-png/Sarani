@@ -98,7 +98,13 @@
   .phone .island { position: absolute; top: 1.4mm; left: 50%; width: 9mm; height: 2.4mm; transform: translateX(-50%); border-radius: 1.2mm; background: var(--black); z-index: 2; }
 
   /* ---------- Case study 01: Sony ---------- */
-  .hero { display: grid; grid-template-columns: 138mm 1fr; gap: 4mm; height: 98mm; margin-top: 7mm; }
+  .award { display: flex; align-items: center; gap: 3mm; margin-top: 4mm; }
+  .award-pill { display: inline-flex; align-items: center; gap: 2.2mm; background: var(--black); color: var(--white); border-radius: 5mm; padding: 1.5mm 4mm 1.5mm 2.6mm; box-shadow: inset 0 0 0 .3mm var(--lemon); white-space: nowrap; }
+  .laurel { width: 5.6mm; height: 4.8mm; display: block; }
+  .award-kicker { font-size: 6.8pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--lemon); }
+  .award-title { font-size: 8.6pt; font-weight: 500; }
+  .award-note { font-size: 7.6pt; line-height: 1.35; color: var(--n-500); }
+  .hero { display: grid; grid-template-columns: 138mm 1fr; gap: 4mm; height: 91mm; margin-top: 6mm; }
   .stage {
     position: relative;
     border-radius: 3.5mm;
@@ -121,7 +127,7 @@
   .captions { display: flex; justify-content: space-between; width: 138mm; margin-top: 2mm; font-size: 7.2pt; color: var(--n-500); }
   .captions b { color: var(--black); font-weight: 500; }
 
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 7mm; border-top: .4mm solid var(--black); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 6mm; border-top: .4mm solid var(--black); }
   .stat { padding: 3mm 5mm 0 0; }
   .stat + .stat { padding-left: 5mm; border-left: .25mm solid var(--line); }
   .stat .num { font-size: 26pt; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
@@ -170,6 +176,33 @@
     <div class="eyebrow">Software design and development · A multi-year partnership, still ongoing</div>
     <h1>We designed and built Sony’s workplace software, from web dashboard to mobile app</h1>
     <p class="subtitle">Companies use this Sony software to control office screens and meeting rooms remotely: what each screen shows, which rooms are booked, what happens automatically. Sarani designed and developed what users see and click.</p>
+    <div class="award">
+      <span class="award-pill">
+        <svg class="laurel" viewBox="0 0 28 24" aria-hidden="true">
+          <g fill="#f1c217">
+            <path d="M14 22 C7 19 4 13 5 5" fill="none" stroke="#f1c217" stroke-width="1.3" stroke-linecap="round"/>
+            <ellipse cx="4.2" cy="7" rx="1.5" ry="3" transform="rotate(-20 4.2 7)"/>
+            <ellipse cx="3.6" cy="12.2" rx="1.5" ry="3" transform="rotate(-45 3.6 12.2)"/>
+            <ellipse cx="5.6" cy="16.8" rx="1.5" ry="3" transform="rotate(-65 5.6 16.8)"/>
+            <ellipse cx="9.6" cy="20.2" rx="1.4" ry="2.8" transform="rotate(-85 9.6 20.2)"/>
+            <ellipse cx="8" cy="9.4" rx="1.3" ry="2.6" transform="rotate(25 8 9.4)"/>
+            <ellipse cx="9.4" cy="14.4" rx="1.3" ry="2.6" transform="rotate(5 9.4 14.4)"/>
+            <g transform="translate(28 0) scale(-1 1)">
+              <path d="M14 22 C7 19 4 13 5 5" fill="none" stroke="#f1c217" stroke-width="1.3" stroke-linecap="round"/>
+              <ellipse cx="4.2" cy="7" rx="1.5" ry="3" transform="rotate(-20 4.2 7)"/>
+              <ellipse cx="3.6" cy="12.2" rx="1.5" ry="3" transform="rotate(-45 3.6 12.2)"/>
+              <ellipse cx="5.6" cy="16.8" rx="1.5" ry="3" transform="rotate(-65 5.6 16.8)"/>
+              <ellipse cx="9.6" cy="20.2" rx="1.4" ry="2.8" transform="rotate(-85 9.6 20.2)"/>
+              <ellipse cx="8" cy="9.4" rx="1.3" ry="2.6" transform="rotate(25 8 9.4)"/>
+              <ellipse cx="9.4" cy="14.4" rx="1.3" ry="2.6" transform="rotate(5 9.4 14.4)"/>
+            </g>
+          </g>
+        </svg>
+        <span class="award-kicker">AV Awards winner</span>
+        <span class="award-title">Control &amp; Management Technology of the Year</span>
+      </span>
+      <span class="award-note">Won by the web dashboard we designed and built. Independently judged by industry experts.</span>
+    </div>
   </div>
 
   <div class="hero">
@@ -224,7 +257,7 @@
     <div class="stat">
       <div class="num">550<em>+</em></div>
       <div class="lbl">companies use the software today</div>
-      <div class="sub">Including Capgemini, Netflix, Siemens, Suzuki and Nestlé.</div>
+      <div class="sub">Including Netflix, LEGO, Siemens, Nestlé and Mango.</div>
     </div>
   </div>
 
