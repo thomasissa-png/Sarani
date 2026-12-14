@@ -55,6 +55,7 @@ try {
     const R = (el) => el.getBoundingClientRect();
     const pages = [...document.querySelectorAll(".page")];
     const ref = {};
+    const pitches = [];
     const cmp = (page, what, a, b) => {
       const d = +(a - b).toFixed(2);
       if (Math.abs(d) > TOL) issues.push(`${page}: ${what} off by ${d}px`);
@@ -97,6 +98,20 @@ try {
         const t = q(c.dataset.alignTo);
         cmp(id, `caption "${c.textContent.trim().slice(0, 24)}" left vs its visual`, R(c).left, R(t).left);
       }
+      // thumbnail column: last visual ends on the hero bottom, last caption on the hero caption line, even spacing
+      const thumbs = [...p.querySelectorAll(".thumb")];
+      if (thumbs.length) {
+        const textBottom = (el) => { const r = document.createRange(); r.selectNodeContents(el); const rs = [...r.getClientRects()]; return rs[rs.length - 1].bottom; };
+        const imgs = thumbs.map((t) => R(t.querySelector(".img")));
+        cmp(id, "last thumbnail bottom vs hero visual bottom", imgs[imgs.length - 1].bottom, R(q(".hero > .stage")).bottom);
+        cmp(id, "last thumbnail caption baseline vs hero caption baseline", textBottom(thumbs[thumbs.length - 1].querySelector(".cap")), textBottom(q(".captions > span")));
+        for (let i = 2; i < imgs.length; i++) cmp(id, `thumbnail spacing ${i}`, imgs[i].top - imgs[i - 1].bottom, imgs[1].top - imgs[0].bottom);
+      }
+      // black box row pitch (reported, compared to page 1 with a looser tolerance)
+      const ks = [...p.querySelectorAll(".map .k:not(.head)")].map(R);
+      const pitch = (ks[ks.length - 1].bottom - ks[0].top) / ks.length;
+      pitches.push(`${id}: ${(pitch / mm).toFixed(2)}mm`);
+      if (!("pitch" in ref)) ref.pitch = pitch; else if (Math.abs(pitch - ref.pitch) > 2 * mm) issues.push(`${id}: black box row pitch ${(pitch / mm).toFixed(2)}mm vs page 1 ${(ref.pitch / mm).toFixed(2)}mm (> 2mm apart)`);
       // positions shared by every page (relative to the page)
       const shared = {
         "header centre": C - P.top,
@@ -115,10 +130,11 @@ try {
         if (!(k in ref)) ref[k] = v; else cmp(id, `${k} vs page 1`, v, ref[k]);
       }
     }
-    return issues;
+    return { issues, pitches };
   });
-  console.log(`ALIGNMENT: ${align.length} gap(s) > 1px`);
-  for (const i of align) console.log("  - " + i);
+  console.log(`ROW PITCH: ${align.pitches.join(" | ")}`);
+  console.log(`ALIGNMENT: ${align.issues.length} gap(s) > 1px`);
+  for (const i of align.issues) console.log("  - " + i);
   const pages = await shot.$$(".page");
   for (let i = 0; i < pages.length; i++) {
     const out = path.join(dir, `preview-page${i + 1}.png`);

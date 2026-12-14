@@ -128,7 +128,10 @@
   .thumb { display: flex; flex-direction: column; min-height: 0; }
   .thumb .img { flex: 1; min-height: 0; border-radius: 1.8mm; overflow: hidden; border: .25mm solid var(--line); }
   .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
-  .thumb .cap { margin-top: 1.2mm; font-size: 7.2pt; line-height: 1.2; font-weight: 500; }
+  .thumb .cap { margin-top: 1.2mm; font-size: 7.2pt; line-height: 1.3; font-weight: 500; }
+  /* last thumbnail ends on the hero bottom; its caption sits on the hero caption line */
+  .thumbs { --cap-line: calc(7.2pt * 1.3); margin-bottom: calc(-1 * (2mm + var(--cap-line))); }
+  .thumb .cap { margin-top: 2mm; }
 
   .captions { position: relative; display: block; margin-top: 2mm; font-size: 7.2pt; line-height: 1.3; color: var(--n-500); }
   .captions > span { display: block; }
@@ -184,7 +187,9 @@
   .panel h3 { font-size: 7.3pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 2.4mm; }
   .panel .pic { border-radius: 1.2mm; overflow: hidden; }
   .panel .pic img { display: block; width: 100%; height: auto; }
-  .panel .pic-cap { margin: 1.3mm 0 3mm; font-size: 6.9pt; line-height: 1.3; color: var(--n-500); }
+  .panel .pic-cap { margin: 1.2mm 0 2.4mm; font-size: 6.9pt; line-height: 1.3; color: var(--n-500); }
+  .panel .pic-row { display: grid; grid-template-columns: 26mm 1fr; gap: 3mm; align-items: end; margin-bottom: 2.4mm; }
+  .panel .pic-row .pic-cap { margin: 0; }
   .panel p { margin-top: 2.4mm; font-size: 7.8pt; line-height: 1.4; color: var(--n-900); }
 
   /* ---------- Case study 02: LEGO ---------- */
@@ -203,7 +208,9 @@
   .cs-lego .phone .screen .page-img { flex: 1; min-height: 0; width: 100%; height: auto; object-fit: cover; object-position: top; }
   .cs-lego .aerial { border-radius: 3.5mm; overflow: hidden; }
   .cs-lego .aerial img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-  .cs-lego .panel .pic { width: 46mm; }
+  /* compact strip: QR code and poster code of each poster */
+  .cs-lego .panel .pic { height: calc(52mm * 232 / 1191); }
+  .cs-lego .panel .pic img { margin-top: calc(-52mm * 470 / 1191); }
   .nw { white-space: nowrap; }
   /* ---------- Case study 03: Aristocrat ---------- */
   .logo-aristocrat { height: 6.2mm; display: block; }
@@ -643,8 +650,10 @@
     </div>
     <div class="panel">
       <h3>What we delivered</h3>
-      <div class="pic"><img src="assets/bose/bose-new-featured-showcase-desktop.jpg" alt="Bose New and Featured page, live"></div>
-      <p class="pic-cap">The live New &amp; Featured page</p>
+      <div class="pic-row">
+        <div class="pic"><img src="assets/bose/bose-new-featured-showcase-desktop.jpg" alt="Bose New and Featured page, live"></div>
+        <p class="pic-cap">The live New &amp; Featured page</p>
+      </div>
       <ul class="delivered">
         <li>10 pages designed</li>
         <li>3 screen sizes for every page</li>
