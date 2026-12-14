@@ -175,19 +175,19 @@
   .panel p { margin-top: 2.4mm; font-size: 7.8pt; line-height: 1.4; color: var(--n-900); }
 
   /* ---------- Case study 02: LEGO ---------- */
-  .cs-lego .stage { background: radial-gradient(70mm 50mm at 75% 25%, rgba(241,194,23,.16), transparent 70%), radial-gradient(60mm 40mm at 10% 100%, rgba(11,171,232,.08), transparent 70%), var(--n-50); }
-  .cs-lego .win.w1 { left: 6mm; top: 5mm; width: 46mm; z-index: 1; }
-  .cs-lego .win.w2 { left: 43mm; top: 12mm; width: 54mm; z-index: 2; }
-  .cs-lego .hero { grid-template-columns: 138mm minmax(0, 1fr); height: 99mm; }
-  .cs-lego .win.w1 { top: 7mm; }
-  .cs-lego .win.w2 { top: 15mm; }
-  .cs-lego .phone { left: 100mm; top: 14mm; width: 35mm; z-index: 3; }
-  .cs-lego .side-visual .photo { flex: 0 0 31mm; }
-  .cs-lego .side-visual .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 60%; display: block; }
-  .cs-lego .side-visual .cap + .frame { margin-top: 3mm; }
-  .cs-lego .rollup { position: relative; background: #1c3767; }
-  .cs-lego .rollup img { position: absolute; top: 0; left: 50%; height: 100%; width: auto; transform: translateX(-50%); }
-
+  .cs-lego .stage { background: radial-gradient(70mm 50mm at 75% 25%, rgba(241,194,23,.18), transparent 70%), radial-gradient(60mm 40mm at 10% 100%, rgba(11,171,232,.08), transparent 70%), var(--n-50); }
+  .cs-lego .hero { grid-template-columns: 116mm minmax(0, 1fr); height: 92mm; }
+  .cs-lego .rollup { position: absolute; left: 5mm; top: 6mm; height: 80mm; border-radius: 1mm; overflow: hidden; box-shadow: 0 2.5mm 6mm -1.5mm rgba(0,0,0,.3); z-index: 1; }
+  .cs-lego .rollup img { display: block; height: 100%; width: auto; }
+  .cs-lego .win { left: 35mm; top: 6mm; width: 64mm; z-index: 2; }
+  .cs-lego .win img { height: 66mm; object-fit: cover; object-position: top; }
+  .cs-lego .phone { left: 84mm; top: 15mm; width: 28mm; z-index: 3; }
+  .cs-lego .phone .screen { height: 59mm; }
+  .cs-lego .phone .screen img { height: 100%; object-fit: cover; object-position: top; }
+  .cs-lego .aerial { border-radius: 3.5mm; overflow: hidden; }
+  .cs-lego .aerial img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .cs-lego .captions { display: grid; grid-template-columns: 116mm 1fr; gap: 4mm; width: auto; }
+  .cs-lego .panel .pic img { border-radius: 1.2mm; }
   /* ---------- Case study 03: Aristocrat ---------- */
   .logo-aristocrat { height: 6.2mm; display: block; }
   .cs-arist .stage { background: radial-gradient(70mm 50mm at 78% 25%, rgba(218,81,38,.12), transparent 70%), radial-gradient(60mm 40mm at 10% 100%, rgba(11,171,232,.07), transparent 70%), var(--n-50); }
@@ -362,55 +362,47 @@
   </header>
 
   <div class="cs-title">
-    <div class="eyebrow">Campaign website, landing pages and live event screens</div>
-    <h1>From a QR code in store to live screens on the Champs-Élysées</h1>
-    <p class="subtitle">LEGO held a giant building tournament on the Champs-Élysées in Paris. Sarani designed the campaign website and its landing pages, built them with LEGO’s team, and created the key visual and the screens shown live on the day.</p>
+    <div class="eyebrow">Campaign website, QR-coded print and live event screens</div>
+    <h1>From QR codes on print to 250+ teams on the Champs-Élysées</h1>
+    <p class="subtitle">LEGO and the Comité Champs-Élysées held a giant building tournament on the Champs-Élysées in Paris. Sarani designed the campaign website and its landing pages, built them with LEGO’s team, and created the posters, the key visual and the screens shown live on the day.</p>
   </div>
 
   <div class="hero">
     <div class="stage">
-      <div class="win w1">
+      <div class="rollup"><img src="assets/lego/lego-rollup-qr-code.jpg" alt="In-store roll-up with a QR code"></div>
+      <div class="win">
         <div class="bar"><i></i><i></i><i></i></div>
-        <img src="assets/lego/lego-landing-inscription-desktop.jpg" alt="Sign-up landing page">
-      </div>
-      <div class="win w2">
-        <div class="bar"><i></i><i></i><i></i></div>
-        <img src="assets/lego/lego-landing-evenement-desktop.jpg" alt="Event landing page">
+        <img src="assets/lego/figma-landing-inscription-desktop.jpg" alt="Sign-up page, desktop">
       </div>
       <div class="phone">
         <div class="screen">
           <span class="island"></span>
-          <img src="assets/lego/lego-key-visual-9x16.jpg" alt="Vertical 9:16 key visual">
+          <img src="assets/lego/figma-landing-inscription-mobile.jpg" alt="Sign-up page, mobile">
         </div>
       </div>
     </div>
-    <div class="side-visual">
-      <div class="frame photo"><img src="assets/lego/lego-evenement-champs-elysees.jpg" alt="The tournament on the Champs-Élysées"></div>
-      <div class="cap">On the day<span>The stage we branded, on the Champs-Élysées.</span></div>
-      <div class="frame rollup"><img src="assets/lego/lego-rollup-qr-code.jpg" alt="In-store roll-up with a QR code"></div>
-      <div class="cap">QR code on print<span>Scanned in store, it opens the sign-up on the phone.</span></div>
-    </div>
+    <div class="aerial"><img src="assets/lego/lego-photo-champs-elysees-aerienne.jpg" alt="Aerial view of the tournament on the Champs-Élysées"></div>
   </div>
   <div class="captions">
-    <span><b>Two landing pages:</b> discover the event, then sign up</span>
-    <span><b>Vertical key visual</b>, 9:16</span>
+    <span><b>Scan, then sign up:</b> the QR code in store opens the sign-up page, on desktop and mobile</span>
+    <span><b>On the day:</b> the tournament, from the Arc de Triomphe down</span>
   </div>
 
   <div class="stats">
     <div class="stat">
+      <div class="num">19</div>
+      <div class="lbl">QR-coded posters, each with its own code</div>
+      <div class="sub">One scan from the street to the phone. Plus an in-store roll-up opening the sign-up.</div>
+    </div>
+    <div class="stat">
+      <div class="num">3</div>
+      <div class="lbl">screen sizes for the sign-up site</div>
+      <div class="sub">Desktop, tablet and mobile: the same page, recomposed for each screen.</div>
+    </div>
+    <div class="stat">
       <div class="num">250<em>+</em></div>
       <div class="lbl">teams in the tournament</div>
       <div class="sub">Sign-up ran online through a three-step journey: build, photograph, submit.</div>
-    </div>
-    <div class="stat">
-      <div class="num">13</div>
-      <div class="lbl">different screens for the live event</div>
-      <div class="sub">Welcome, rules for each round, countdowns, final and congratulations.</div>
-    </div>
-    <div class="stat">
-      <div class="num">9</div>
-      <div class="lbl">key visual formats, vertical 9:16 first</div>
-      <div class="sub">A phone-screen vertical with a safe zone, plus portrait, landscape and print.</div>
     </div>
   </div>
 
@@ -418,18 +410,18 @@
     <div class="relevance">
       <h3>Why it’s relevant to your brief</h3>
       <div class="map">
-        <div class="head k">Your brief</div><div class="head v">What we built for LEGO</div>
-        <div class="k">QR code entry</div><div class="v">A QR code on print, opening the sign-up on the phone</div>
-        <div class="k">Microsite</div><div class="v">A two-page campaign site: discover the event, then sign up</div>
+        <div class="head k">Your brief</div><div class="head v">What we did for LEGO</div>
+        <div class="k">QR code entry</div><div class="v">QR codes on posters and in store, opening on the phone</div>
+        <div class="k">Microsite</div><div class="v">A campaign sign-up site, designed for every screen</div>
         <div class="k">Guided flow</div><div class="v">A three-step journey with a countdown and a call to action</div>
-        <div class="k">Presenter Mode</div><div class="v">A sequence of screens shown during a live event, round after round</div>
-        <div class="k">Mobile demo</div><div class="v">Visuals designed vertical first, for a phone screen</div>
+        <div class="k">Presenter Mode</div><div class="v">13 screens shown live during the event, round after round</div>
+        <div class="k">Mobile demo</div><div class="v">The sign-up page recomposed for the phone, in one column</div>
       </div>
     </div>
     <div class="panel">
-      <h3>Live event screens</h3>
-      <div class="pic"><img src="assets/lego/lego-ecrans-evenement-sequence.jpg" alt="Four of the screens shown during the event"></div>
-      <p>Four of the 13 screens shown in sequence during the tournament: welcome, a round’s rules, the next-round countdown, congratulations.</p>
+      <h3>QR codes on print</h3>
+      <div class="pic"><img src="assets/lego/lego-affiches-codes-variantes.jpg" alt="Four of the 19 QR-coded posters, each with its own code"></div>
+      <p>4 of the 19 posters for the heritage hunt run by the Comité Champs-Élysées, co-organiser of the event. Each has its own code under the QR code.</p>
     </div>
   </div>
 
