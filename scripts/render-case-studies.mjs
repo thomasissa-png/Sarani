@@ -46,6 +46,79 @@ try {
     })
   );
   console.log(JSON.stringify(report, null, 2));
+
+  // Alignment check: lists every gap > 1 CSS px between elements that must line up.
+  const align = await shot.evaluate(() => {
+    const TOL = 1;
+    const mm = 793.7 / 210;
+    const issues = [];
+    const R = (el) => el.getBoundingClientRect();
+    const pages = [...document.querySelectorAll(".page")];
+    const ref = {};
+    const cmp = (page, what, a, b) => {
+      const d = +(a - b).toFixed(2);
+      if (Math.abs(d) > TOL) issues.push(`${page}: ${what} off by ${d}px`);
+    };
+    for (const p of pages) {
+      const id = p.id;
+      const P = R(p);
+      const L = P.left + 14 * mm, Rt = P.right - 14 * mm;
+      const q = (sel) => p.querySelector(sel);
+      const hero = q(".hero, .showcase");
+      const logo = q(".logo-sarani");
+      const client = q(".cs-header .right img");
+      const label = q(".cs-label");
+      const rule = q(".v-rule");
+      // header optical centre: x-height middle of the "sarani" wordmark (rows 118-240 of 240 in the PNG)
+      const lr = R(logo);
+      const C = lr.top + lr.height * (179 / 240);
+      let mark = label.querySelector(".bl");
+      if (!mark) { mark = document.createElement("span"); mark.className = "bl"; mark.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline"; label.appendChild(mark); }
+      const baseline = R(mark).bottom;
+      const cs = getComputedStyle(label);
+      const ctx = document.createElement("canvas").getContext("2d");
+      ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const capAsc = ctx.measureText("H").actualBoundingBoxAscent;
+      cmp(id, "label cap-height centre vs sarani x-height centre", baseline - capAsc / 2, C);
+      cmp(id, "divider centre vs sarani x-height centre", R(rule).top + R(rule).height / 2, C);
+      cmp(id, "client logo centre vs sarani x-height centre", R(client).top + R(client).height / 2, C);
+      // left edges
+      const lefts = { header: logo, eyebrow: q(".eyebrow"), title: q("h1"), opening: q(".subtitle"), hero, caption: q(".captions > :first-child"), stats: q(".stats"), "black box": q(".relevance"), footer: q(".cs-footer") };
+      for (const [k, el] of Object.entries(lefts)) cmp(id, `left edge of ${k}`, R(el).left, L);
+      // right edges
+      const rights = { "client logo": client, hero: hero, "right block": q(".bottom .panel"), footer: q(".cs-footer") };
+      for (const [k, el] of Object.entries(rights)) cmp(id, `right edge of ${k}`, R(el).right, Rt);
+      // black box and right block share top and bottom
+      const rb = R(q(".relevance")), pb = R(q(".bottom .panel"));
+      cmp(id, "black box top vs right block top", rb.top, pb.top);
+      cmp(id, "black box bottom vs right block bottom", rb.bottom, pb.bottom);
+      // captions sit on the edge of their visual
+      for (const c of p.querySelectorAll("[data-align-to]")) {
+        const t = q(c.dataset.alignTo);
+        cmp(id, `caption "${c.textContent.trim().slice(0, 24)}" left vs its visual`, R(c).left, R(t).left);
+      }
+      // positions shared by every page (relative to the page)
+      const shared = {
+        "header centre": C - P.top,
+        "stat column 1": R(p.querySelectorAll(".stat")[0]).left - P.left,
+        "stat column 2": R(p.querySelectorAll(".stat")[1]).left - P.left,
+        "stat column 3": R(p.querySelectorAll(".stat")[2]).left - P.left,
+        "right block width": pb.width,
+        "gap header > eyebrow": R(q(".eyebrow")).top - R(q(".cs-header")).bottom,
+        "gap opening block > hero": R(hero).top - R(q(".cs-title")).bottom,
+        "gap hero > caption": R(q(".captions")).top - R(hero).bottom,
+        "gap caption > stats": R(q(".stats")).top - R(q(".captions")).bottom,
+        "gap stats > bottom blocks": R(q(".bottom")).top - R(q(".stats")).bottom,
+        "gap bottom blocks > footer": R(q(".cs-footer")).top - R(q(".bottom")).bottom,
+      };
+      for (const [k, v] of Object.entries(shared)) {
+        if (!(k in ref)) ref[k] = v; else cmp(id, `${k} vs page 1`, v, ref[k]);
+      }
+    }
+    return issues;
+  });
+  console.log(`ALIGNMENT: ${align.length} gap(s) > 1px`);
+  for (const i of align) console.log("  - " + i);
   const pages = await shot.$$(".page");
   for (let i = 0; i < pages.length; i++) {
     const out = path.join(dir, `preview-page${i + 1}.png`);

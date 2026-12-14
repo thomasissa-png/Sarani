@@ -49,13 +49,18 @@
     flex-direction: column;
   }
   .page > * { flex-shrink: 0; }
+  .page > .hero, .page > .showcase { flex: 1 1 0; min-height: 0; height: auto; }
   .page:last-child { page-break-after: auto; break-after: auto; }
   @media screen { .page { margin: 10mm auto; box-shadow: 0 2mm 8mm rgba(0,0,0,.15); } }
 
   /* Header */
-  .cs-header { display: flex; align-items: center; justify-content: space-between; height: 8mm; }
-  .cs-header .left, .cs-header .right { display: flex; align-items: center; gap: 4mm; }
-  .logo-sarani { height: 6.4mm; display: block; }
+  /* Header: everything is centred on the x-height middle of the "sarani" wordmark (--hc). */
+  .cs-header { position: relative; height: 8mm; --hc: calc(.4mm + 6.4mm * 179 / 240); --logo-w: calc(6.4mm * 744 / 240); }
+  .cs-header .left, .cs-header .right { display: block; }
+  .logo-sarani { position: absolute; left: 0; top: .4mm; height: 6.4mm; display: block; }
+  .cs-header .v-rule { position: absolute; left: calc(var(--logo-w) + 4mm); top: var(--hc); transform: translateY(-50%); }
+  .cs-header .cs-label { position: absolute; left: calc(var(--logo-w) + 8.25mm); top: var(--hc); line-height: 1; white-space: nowrap; transform: translateY(calc(-50% + var(--label-dy, 0px))); }
+  .cs-header .right img { position: absolute; right: 0; top: var(--hc); transform: translateY(-50%); }
   .logo-sony { height: 3.6mm; display: block; }
   .cs-label { font-size: 7.5pt; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--n-500); }
   .v-rule { width: .25mm; height: 4.5mm; background: #cfcfcf; }
@@ -70,7 +75,7 @@
 
   /* Footer */
   .cs-footer {
-    margin-top: auto;
+    margin-top: 7mm;
     height: 10mm;
     border-top: .25mm solid var(--line);
     display: flex; align-items: center; justify-content: space-between;
@@ -104,7 +109,7 @@
   .award-kicker { font-size: 6.8pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--lemon); }
   .award-title { font-size: 8.6pt; font-weight: 500; }
   .award-note { font-size: 7.6pt; line-height: 1.35; color: var(--n-500); }
-  .hero { display: grid; grid-template-columns: 138mm 1fr; gap: 4mm; height: 91.5mm; margin-top: 6mm; }
+  .hero { display: grid; grid-template-columns: 138mm 1fr; gap: 4mm; margin-top: 6mm; }
   .stage {
     position: relative;
     border-radius: 3.5mm;
@@ -114,6 +119,7 @@
       var(--n-50);
     overflow: hidden;
   }
+  .stage .devices { position: absolute; left: 0; right: 0; top: 50%; height: var(--dev-h, 92.6mm); transform: translateY(-50%); }
   .stage .laptop { left: 8mm; top: 7mm; width: 115mm; }
   .stage .phone { left: 101mm; top: 14.5mm; width: 34mm; }
   .browser .bar .url { font-size: 0; }
@@ -124,7 +130,9 @@
   .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
   .thumb .cap { margin-top: 1.2mm; font-size: 7.2pt; line-height: 1.2; font-weight: 500; }
 
-  .captions { display: flex; justify-content: space-between; width: 138mm; margin-top: 2mm; font-size: 7.2pt; color: var(--n-500); }
+  .captions { position: relative; display: block; margin-top: 2mm; font-size: 7.2pt; line-height: 1.3; color: var(--n-500); }
+  .captions > span { display: block; }
+  .cs-sony .captions > span[data-align-to], .cs-arist .captions > span[data-align-to] { position: absolute; top: 0; left: 101mm; white-space: nowrap; }
   .captions b { color: var(--black); font-weight: 500; }
 
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 6mm; border-top: .4mm solid var(--black); }
@@ -135,7 +143,7 @@
   .stat .lbl { margin-top: 1.6mm; font-size: 8.8pt; line-height: 1.3; font-weight: 500; }
   .stat .sub { margin-top: 1.2mm; font-size: 7.8pt; line-height: 1.4; color: var(--n-500); }
 
-  .bottom { display: grid; grid-template-columns: 2.35fr 1fr; gap: 4.5mm; margin-top: 7mm; }
+  .bottom { display: grid; grid-template-columns: minmax(0, 1fr) 62mm; gap: 4.5mm; margin-top: 6mm; }
   .relevance { background: var(--black); color: var(--white); border-radius: 3mm; padding: 5mm 5.5mm 4.6mm; }
   .relevance h3 { font-size: 12pt; font-weight: 700; letter-spacing: -.01em; }
   .map { margin-top: 3mm; display: grid; grid-template-columns: 26mm 1fr; column-gap: 4mm; }
@@ -145,7 +153,7 @@
   .map .k, .map .v { font-size: 8pt; line-height: 1.35; padding: 1mm 0; border-top: .2mm solid #2e2e2e; }
   .map .head { border-top: 0; }
   .relevance { display: flex; flex-direction: column; }
-  .map { flex: 1; grid-template-rows: auto; grid-auto-rows: 1fr; }
+  .map { flex: 1; grid-template-rows: max-content; align-content: stretch; }
   .map .k, .map .v { display: flex; align-items: center; }
   .map .k { color: var(--white); font-weight: 500; }
   .map .v { color: #cfcfcf; }
@@ -157,7 +165,7 @@
   .quote .who b { display: block; color: var(--black); font-weight: 500; font-size: 8pt; }
 
   /* ---------- Shared additions for pages 2 to 4 ---------- */
-  .logo-lego { height: 8.4mm; display: block; }
+  .logo-lego { height: 7.4mm; display: block; }
   .logo-bose { height: 3.4mm; display: block; }
   .logo-word { font-size: 10.5pt; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
   .win { position: absolute; border-radius: 1.6mm; overflow: hidden; background: var(--white); box-shadow: 0 2.5mm 6mm -1.5mm rgba(0,0,0,.28), 0 0 0 .25mm rgba(0,0,0,.06); }
@@ -167,62 +175,64 @@
   .win .bar i:nth-child(2) { background: #febc2e; }
   .win .bar i:nth-child(3) { background: #28c840; }
   .win img { display: block; width: 100%; height: auto; }
+  .win .bar .url { margin-left: 3mm; padding: 0 2.4mm; height: 2.3mm; border-radius: 1.15mm; background: var(--white); font-size: 4.6pt; line-height: 2.3mm; color: #6b6b6b; letter-spacing: .02em; }
   .side-visual { display: flex; flex-direction: column; min-height: 0; }
   .side-visual .frame { flex: 1; min-height: 0; border-radius: 2mm; overflow: hidden; display: flex; align-items: center; justify-content: center; }
   .side-visual .cap { margin-top: 1.4mm; font-size: 7.2pt; line-height: 1.3; font-weight: 500; }
   .side-visual .cap span { display: block; font-weight: 400; color: var(--n-500); }
   .panel { background: var(--n-50); border-radius: 3mm; padding: 5mm; display: flex; flex-direction: column; }
   .panel h3 { font-size: 7.3pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 2.4mm; }
-  .panel .pic { border-radius: 1.6mm; overflow: hidden; }
+  .panel .pic { border-radius: 1.2mm; overflow: hidden; }
   .panel .pic img { display: block; width: 100%; height: auto; }
+  .panel .pic-cap { margin: 1.3mm 0 3mm; font-size: 6.9pt; line-height: 1.3; color: var(--n-500); }
   .panel p { margin-top: 2.4mm; font-size: 7.8pt; line-height: 1.4; color: var(--n-900); }
 
   /* ---------- Case study 02: LEGO ---------- */
   .cs-lego .stage { background: radial-gradient(70mm 50mm at 75% 25%, rgba(241,194,23,.18), transparent 70%), radial-gradient(60mm 40mm at 10% 100%, rgba(11,171,232,.08), transparent 70%), var(--n-50); }
-  .cs-lego .hero { grid-template-columns: 116mm minmax(0, 1fr); height: 89mm; }
-  .cs-lego .rollup { position: absolute; left: 5mm; top: 5.5mm; height: 78mm; border-radius: 1mm; overflow: hidden; box-shadow: 0 2.5mm 6mm -1.5mm rgba(0,0,0,.3); z-index: 1; }
-  .cs-lego .rollup img { display: block; height: 100%; width: auto; }
-  .cs-lego .win { left: 35mm; top: 6mm; width: 64mm; z-index: 2; }
-  .cs-lego .win img { height: 66mm; object-fit: cover; object-position: top; }
-  .cs-lego .phone { left: 84mm; top: 15mm; width: 28mm; z-index: 3; }
-  .cs-lego .phone .screen { height: 59mm; }
-  .cs-lego .phone .screen img { height: 100%; object-fit: cover; object-position: top; }
+  .cs-lego .hero { grid-template-columns: 124mm minmax(0, 1fr); }
+  .cs-lego .captions { display: grid; grid-template-columns: 124mm 1fr; gap: 4mm; }
+  .cs-lego .poster { position: absolute; left: 6mm; top: 50%; width: 38mm; transform: translateY(-50%); border-radius: 1.6mm; overflow: hidden; box-shadow: 0 2.5mm 6mm -1.5mm rgba(0,0,0,.3), 0 0 0 .25mm rgba(0,0,0,.06); z-index: 1; }
+  .cs-lego .poster img { display: block; width: 100%; height: auto; }
+  .cs-lego .win { left: 49mm; top: 7mm; bottom: 7mm; width: 58mm; display: flex; flex-direction: column; z-index: 2; }
+  .cs-lego .win .page-img { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: top; }
+  .cs-lego .site-bar { flex: none; height: 4.6mm; background: var(--white); border-bottom: .2mm solid #e6e6e6; display: flex; align-items: center; padding: 0 2.2mm; }
+  .cs-lego .win .site-bar img, .cs-lego .phone .site-bar img { height: 3.1mm; width: auto; display: block; }
+  .cs-lego .phone { left: 93mm; top: 13mm; bottom: 9mm; width: 26mm; z-index: 3; display: flex; }
+  .cs-lego .phone .screen { flex: 1; display: flex; flex-direction: column; padding-top: 4mm; background: var(--white); }
+  .cs-lego .phone .site-bar { padding: 0 2mm; }
+  .cs-lego .phone .screen .page-img { flex: 1; min-height: 0; width: 100%; height: auto; object-fit: cover; object-position: top; }
   .cs-lego .aerial { border-radius: 3.5mm; overflow: hidden; }
   .cs-lego .aerial img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-  .cs-lego .captions { display: grid; grid-template-columns: 116mm 1fr; gap: 4mm; width: auto; }
-  .cs-lego .panel .pic img { border-radius: 1.2mm; }
+  .cs-lego .panel .pic { width: 46mm; }
   .nw { white-space: nowrap; }
-  .cs-lego .bottom { grid-template-columns: 2fr 1fr; }
-  .cs-lego .phone .screen { padding-top: 4.2mm; background: rgb(237,186,0); }
   /* ---------- Case study 03: Aristocrat ---------- */
   .logo-aristocrat { height: 6.2mm; display: block; }
   .cs-arist .stage { background: radial-gradient(70mm 50mm at 78% 25%, rgba(218,81,38,.12), transparent 70%), radial-gradient(60mm 40mm at 10% 100%, rgba(11,171,232,.07), transparent 70%), var(--n-50); }
-  .cs-arist .hero { grid-template-columns: 138mm minmax(0, 1fr); height: 103.5mm; }
+  .cs-arist .hero { grid-template-columns: 138mm minmax(0, 1fr); }
   .cs-arist .browser img { aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
+  .cs-arist .stage .devices { --dev-h: 98mm; }
   .cs-arist .stage .laptop { left: 8mm; top: 8mm; width: 115mm; }
   .cs-arist .stage .phone { left: 101mm; top: 12mm; width: 33mm; }
   .cs-arist .phone .screen { height: 68mm; }
   .cs-arist .phone .screen img { height: 100%; object-fit: cover; object-position: top; }
   .delivered { list-style: none; }
-  .delivered li { position: relative; padding: 1.5mm 0 1.5mm 4mm; font-size: 8pt; line-height: 1.35; border-top: .2mm solid var(--line); }
+  .delivered li { position: relative; padding: 1.1mm 0 1.1mm 4mm; font-size: 8pt; line-height: 1.35; border-top: .2mm solid var(--line); }
   .delivered li:first-child { border-top: 0; padding-top: 0; }
-  .delivered li::before { content: ""; position: absolute; left: 0; top: 3.2mm; width: 2mm; height: .35mm; background: var(--flame); }
+  .delivered li::before { content: ""; position: absolute; left: 0; top: 2.8mm; width: 2mm; height: .35mm; background: var(--flame); }
   .delivered li:first-child::before { top: 1.7mm; }
 
   /* ---------- Case study 04: Bose ---------- */
-  .cs-bose .showcase { position: relative; margin-top: 6mm; height: 108mm; border-radius: 3.5mm; overflow: hidden;
+  .cs-bose .showcase { position: relative; margin-top: 6mm; border-radius: 3.5mm; overflow: hidden;
     background: radial-gradient(80mm 50mm at 85% 20%, rgba(11,171,232,.13), transparent 70%), radial-gradient(70mm 40mm at 8% 100%, rgba(241,194,23,.10), transparent 70%), var(--n-50); }
-  .cs-bose .showcase .win { left: 6mm; top: 9mm; width: 88mm; }
-  .cs-bose .showcase .win img { height: 86mm; object-fit: cover; object-position: 0 97.4%; }
-  .cs-bose .tablet { position: absolute; left: 99mm; top: 12mm; width: 54mm; background: var(--black); border-radius: 3.6mm; padding: 1.8mm; box-shadow: 0 3mm 7mm -2mm rgba(0,0,0,.4), inset 0 0 0 .35mm #333; }
-  .cs-bose .tablet .screen { border-radius: 2mm; overflow: hidden; height: 78mm; background: var(--white); }
+  .cs-bose .showcase .win { left: 6mm; top: 50%; transform: translateY(-50%); width: 88mm; }
+  .cs-bose .showcase .win .crop { height: calc(88mm * 1028 / 1440); overflow: hidden; }
+  .cs-bose .showcase .win .crop img { margin-top: calc(-88mm * 1216 / 1440); }
+  .cs-bose .tablet { position: absolute; left: 99mm; top: 12mm; bottom: 12mm; width: 54mm; display: flex; background: var(--black); border-radius: 3.6mm; padding: 1.8mm; box-shadow: 0 3mm 7mm -2mm rgba(0,0,0,.4), inset 0 0 0 .35mm #333; }
+  .cs-bose .tablet .screen { flex: 1; border-radius: 2mm; overflow: hidden; background: var(--white); }
   .cs-bose .tablet .screen img, .cs-bose .phone .screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .cs-bose .phone { left: 157mm; top: 28mm; width: 22mm; padding: 1.3mm; border-radius: 4.6mm; }
+  .cs-bose .phone { left: 157mm; top: 50%; transform: translateY(-50%); width: 22mm; padding: 1.3mm; border-radius: 4.6mm; }
   .cs-bose .phone .screen { height: 44mm; border-radius: 3.4mm; padding-top: 3.4mm; background: rgb(2,40,80); }
   .cs-bose .phone .island { width: 7mm; height: 1.9mm; top: 1mm; }
-  .cs-bose .captions { width: auto; }
-  .cs-bose .bottom { grid-template-columns: 2.1fr 1fr; }
-  .cs-bose .panel .pic img { border-radius: 1.2mm; }
 </style>
 </head>
 <body>
@@ -278,19 +288,21 @@
 
   <div class="hero">
     <div class="stage">
-      <div class="laptop">
-        <div class="lid">
-          <div class="browser">
-            <div class="bar"><i></i><i></i><i></i><span class="url"></span></div>
-            <img src="assets/teos/teos-av-devices-sony.jpg" alt="Web dashboard: live list of connected devices">
+      <div class="devices">
+        <div class="laptop">
+          <div class="lid">
+            <div class="browser">
+              <div class="bar"><i></i><i></i><i></i><span class="url"></span></div>
+              <img src="assets/teos/teos-av-devices-sony.jpg" alt="Web dashboard: live list of connected devices">
+            </div>
           </div>
+          <div class="base"></div>
         </div>
-        <div class="base"></div>
-      </div>
-      <div class="phone">
-        <div class="screen">
-          <span class="island"></span>
-          <img src="assets/teos/teos-lite-mobile-login-sony.jpg" alt="Mobile app">
+        <div class="phone">
+          <div class="screen">
+            <span class="island"></span>
+            <img src="assets/teos/teos-lite-mobile-login-sony.jpg" alt="Mobile app">
+          </div>
         </div>
       </div>
     </div>
@@ -311,7 +323,7 @@
   </div>
   <div class="captions">
     <span><b>Web dashboard:</b> every connected device, with its live status</span>
-    <span><b>Mobile app</b></span>
+    <span data-align-to=".phone"><b>Mobile app</b></span>
   </div>
 
   <div class="stats">
@@ -338,7 +350,7 @@
       <div class="map">
         <div class="head k">Your brief</div><div class="head v">What we did for Sony</div>
         <div class="k">Mobile demo</div><div class="v">Mobile apps, designed and built alongside the dashboard</div>
-        <div class="k">Ads Manager</div><div class="v">A data-heavy web dashboard: tables, charts, forms, live data</div>
+        <div class="k">Ads Manager</div><div class="v">Data-heavy dashboard: tables, charts, forms, live data</div>
         <div class="k">Guided flow</div><div class="v">Step-by-step setup: conditions first, then actions</div>
       </div>
     </div>
@@ -383,23 +395,25 @@
 
   <div class="hero">
     <div class="stage">
-      <div class="rollup"><img src="assets/lego/lego-rollup-qr-code.jpg" alt="In-store roll-up with a QR code"></div>
+      <div class="poster"><img src="assets/lego/lego-affiche-inscription-lego-com.jpg" alt="Tournament poster: apply and sign up on LEGO.com"></div>
       <div class="win">
-        <div class="bar"><i></i><i></i><i></i></div>
-        <img src="assets/lego/figma-landing-inscription-desktop.jpg" alt="Sign-up page, desktop">
+        <div class="bar"><i></i><i></i><i></i><span class="url">lego.com</span></div>
+        <div class="site-bar"><img src="assets/logos/lego-logo.png" alt="LEGO"></div>
+        <img class="page-img" src="assets/lego/figma-landing-inscription-desktop.jpg" alt="Sign-up platform, desktop">
       </div>
       <div class="phone">
         <div class="screen">
           <span class="island"></span>
-          <img src="assets/lego/figma-landing-inscription-mobile.jpg" alt="Sign-up page, mobile">
+          <div class="site-bar"><img src="assets/logos/lego-logo.png" alt="LEGO"></div>
+          <img class="page-img" src="assets/lego/figma-landing-inscription-mobile.jpg" alt="Sign-up platform, mobile">
         </div>
       </div>
     </div>
     <div class="aerial"><img src="assets/lego/lego-photo-champs-elysees-aerienne.jpg" alt="Aerial view of the tournament on the Champs-Élysées"></div>
   </div>
   <div class="captions">
-    <span><b>Scan, then sign up:</b> the in-store QR code opens the platform on the phone, shown here on desktop too</span>
-    <span><b>On the day:</b> the Champs-Élysées, from above</span>
+    <span><b>From poster to sign-up:</b> the campaign sends people to the platform on LEGO.com, on desktop and mobile</span>
+    <span data-align-to=".aerial"><b>On the day:</b> the Champs-Élysées, from above</span>
   </div>
 
   <div class="stats">
@@ -429,13 +443,21 @@
         <div class="k">Mobile demo</div><div class="v">A 9:16 key visual with a safe zone, for phone screens</div>
         <div class="k">Microsite</div><div class="v">A sign-up platform, designed for every screen size</div>
         <div class="k">Guided flow</div><div class="v">Three steps, a countdown and a call to action</div>
-        <div class="k">Presenter Mode</div><div class="v">13 designs shown live on the event screens, round after round</div>
+        <div class="k">Presenter Mode</div><div class="v">13 designs played live on screen, round after round</div>
       </div>
     </div>
     <div class="panel">
-      <h3>QR codes on print</h3>
+      <h3>What we delivered</h3>
       <div class="pic"><img src="assets/lego/lego-affiches-codes-2-variantes.jpg" alt="Two of the 19 QR-coded posters, each with its own code"></div>
-      <p>2 of the 19 posters for the heritage hunt run by the Comité Champs-Élysées, the event’s co-organiser. Each has its own code.</p>
+      <p class="pic-cap">2 of the 19 posters, codes 0133 and 0046</p>
+      <ul class="delivered">
+        <li>Sign-up platform, 3 screen sizes</li>
+        <li>Landing pages</li>
+        <li>19 QR-coded posters</li>
+        <li>In-store roll-up with a QR code</li>
+        <li>Key visual</li>
+        <li>13 live event screens</li>
+      </ul>
     </div>
   </div>
 
@@ -468,19 +490,21 @@
 
   <div class="hero">
     <div class="stage">
-      <div class="laptop">
-        <div class="lid">
-          <div class="browser">
-            <div class="bar"><i></i><i></i><i></i><span class="url"></span></div>
-            <img src="assets/aristocrat/aristocrat-country-filter-desktop.jpg" alt="Country catalogue with machine filter">
+      <div class="devices">
+        <div class="laptop">
+          <div class="lid">
+            <div class="browser">
+              <div class="bar"><i></i><i></i><i></i><span class="url"></span></div>
+              <img src="assets/aristocrat/aristocrat-country-filter-desktop.jpg" alt="Country catalogue with machine filter">
+            </div>
           </div>
+          <div class="base"></div>
         </div>
-        <div class="base"></div>
-      </div>
-      <div class="phone">
-        <div class="screen">
-          <span class="island"></span>
-          <img src="assets/aristocrat/aristocrat-game-detail-mobile.jpg" alt="Game page on mobile, with its video">
+        <div class="phone">
+          <div class="screen">
+            <span class="island"></span>
+            <img src="assets/aristocrat/aristocrat-game-detail-mobile.jpg" alt="Game page on mobile, with its video">
+          </div>
         </div>
       </div>
     </div>
@@ -501,7 +525,7 @@
   </div>
   <div class="captions">
     <span><b>Step 2:</b> the country’s games, filtered by machine</span>
-    <span><b>Step 3:</b> the game page, on mobile</span>
+    <span data-align-to=".phone"><b>Step 3:</b> the game page, on mobile</span>
   </div>
 
   <div class="stats">
@@ -535,7 +559,7 @@
     <div class="panel">
       <h3>What we delivered</h3>
       <ul class="delivered">
-        <li>Every page designed, desktop and mobile</li>
+        <li>Desktop and mobile designs</li>
         <li>The whole site, live</li>
         <li>8 country catalogues set up</li>
         <li>8 game videos embedded</li>
@@ -574,7 +598,7 @@
   <div class="showcase">
     <div class="win">
       <div class="bar"><i></i><i></i><i></i></div>
-      <img src="assets/bose/figma-bose-brand-page-desktop.jpg" alt="Bose brand page, desktop">
+      <div class="crop"><img src="assets/bose/figma-bose-brand-page-desktop.jpg" alt="Bose brand page, desktop"></div>
     </div>
     <div class="tablet"><div class="screen"><img src="assets/bose/figma-bose-brand-page-tablet.jpg" alt="Bose brand page, tablet"></div></div>
     <div class="phone">
@@ -618,9 +642,16 @@
       </div>
     </div>
     <div class="panel">
-      <h3>The live showcase</h3>
+      <h3>What we delivered</h3>
       <div class="pic"><img src="assets/bose/bose-new-featured-showcase-desktop.jpg" alt="Bose New and Featured page, live"></div>
-      <p>The New &amp; Featured page: browse by category or by colour, with a module and a call to action for each product.</p>
+      <p class="pic-cap">The live New &amp; Featured page</p>
+      <ul class="delivered">
+        <li>10 pages designed</li>
+        <li>3 screen sizes for every page</li>
+        <li>An interactive prototype</li>
+        <li>Production-ready visuals</li>
+        <li>Versions for 5 European markets</li>
+      </ul>
     </div>
   </div>
 
