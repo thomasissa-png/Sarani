@@ -104,7 +104,7 @@
   .award-kicker { font-size: 6.8pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--lemon); }
   .award-title { font-size: 8.6pt; font-weight: 500; }
   .award-note { font-size: 7.6pt; line-height: 1.35; color: var(--n-500); }
-  .hero { display: grid; grid-template-columns: 138mm 1fr; gap: 4mm; height: 91mm; margin-top: 6mm; }
+  .hero { display: grid; grid-template-columns: 138mm 1fr; gap: 4mm; height: 91.5mm; margin-top: 6mm; }
   .stage {
     position: relative;
     border-radius: 3.5mm;
@@ -144,6 +144,9 @@
   .map .head.v { color: #8c8c8c; }
   .map .k, .map .v { font-size: 8pt; line-height: 1.35; padding: 1mm 0; border-top: .2mm solid #2e2e2e; }
   .map .head { border-top: 0; }
+  .relevance { display: flex; flex-direction: column; }
+  .map { flex: 1; grid-template-rows: auto; grid-auto-rows: 1fr; }
+  .map .k, .map .v { display: flex; align-items: center; }
   .map .k { color: var(--white); font-weight: 500; }
   .map .v { color: #cfcfcf; }
 
@@ -176,8 +179,8 @@
 
   /* ---------- Case study 02: LEGO ---------- */
   .cs-lego .stage { background: radial-gradient(70mm 50mm at 75% 25%, rgba(241,194,23,.18), transparent 70%), radial-gradient(60mm 40mm at 10% 100%, rgba(11,171,232,.08), transparent 70%), var(--n-50); }
-  .cs-lego .hero { grid-template-columns: 116mm minmax(0, 1fr); height: 92mm; }
-  .cs-lego .rollup { position: absolute; left: 5mm; top: 6mm; height: 80mm; border-radius: 1mm; overflow: hidden; box-shadow: 0 2.5mm 6mm -1.5mm rgba(0,0,0,.3); z-index: 1; }
+  .cs-lego .hero { grid-template-columns: 116mm minmax(0, 1fr); height: 89mm; }
+  .cs-lego .rollup { position: absolute; left: 5mm; top: 5.5mm; height: 78mm; border-radius: 1mm; overflow: hidden; box-shadow: 0 2.5mm 6mm -1.5mm rgba(0,0,0,.3); z-index: 1; }
   .cs-lego .rollup img { display: block; height: 100%; width: auto; }
   .cs-lego .win { left: 35mm; top: 6mm; width: 64mm; z-index: 2; }
   .cs-lego .win img { height: 66mm; object-fit: cover; object-position: top; }
@@ -188,14 +191,13 @@
   .cs-lego .aerial img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
   .cs-lego .captions { display: grid; grid-template-columns: 116mm 1fr; gap: 4mm; width: auto; }
   .cs-lego .panel .pic img { border-radius: 1.2mm; }
+  .nw { white-space: nowrap; }
   .cs-lego .bottom { grid-template-columns: 2fr 1fr; }
-  .cs-lego .map .k, .cs-lego .map .v { padding: 2.1mm 0; }
-  .cs-lego .map .head { padding-bottom: 1.6mm; }
   .cs-lego .phone .screen { padding-top: 4.2mm; background: rgb(237,186,0); }
   /* ---------- Case study 03: Aristocrat ---------- */
   .logo-aristocrat { height: 6.2mm; display: block; }
   .cs-arist .stage { background: radial-gradient(70mm 50mm at 78% 25%, rgba(218,81,38,.12), transparent 70%), radial-gradient(60mm 40mm at 10% 100%, rgba(11,171,232,.07), transparent 70%), var(--n-50); }
-  .cs-arist .hero { grid-template-columns: 138mm minmax(0, 1fr); height: 95mm; }
+  .cs-arist .hero { grid-template-columns: 138mm minmax(0, 1fr); height: 103.5mm; }
   .cs-arist .browser img { aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
   .cs-arist .stage .laptop { left: 8mm; top: 8mm; width: 115mm; }
   .cs-arist .stage .phone { left: 101mm; top: 12mm; width: 33mm; }
@@ -208,15 +210,15 @@
   .delivered li:first-child::before { top: 1.7mm; }
 
   /* ---------- Case study 04: Bose ---------- */
-  .cs-bose .showcase { position: relative; margin-top: 6mm; height: 102mm; border-radius: 3.5mm; overflow: hidden;
+  .cs-bose .showcase { position: relative; margin-top: 6mm; height: 108mm; border-radius: 3.5mm; overflow: hidden;
     background: radial-gradient(80mm 50mm at 85% 20%, rgba(11,171,232,.13), transparent 70%), radial-gradient(70mm 40mm at 8% 100%, rgba(241,194,23,.10), transparent 70%), var(--n-50); }
-  .cs-bose .showcase .win { left: 6mm; top: 9mm; width: 86mm; }
-  .cs-bose .showcase .win img { height: 80mm; object-fit: cover; object-position: 0 92.9%; }
-  .cs-bose .tablet { position: absolute; left: 97mm; top: 13mm; width: 53.6mm; background: var(--black); border-radius: 3.6mm; padding: 1.8mm; box-shadow: 0 3mm 7mm -2mm rgba(0,0,0,.4), inset 0 0 0 .35mm #333; }
-  .cs-bose .tablet .screen { border-radius: 2mm; overflow: hidden; height: 72mm; background: var(--white); }
+  .cs-bose .showcase .win { left: 6mm; top: 9mm; width: 88mm; }
+  .cs-bose .showcase .win img { height: 86mm; object-fit: cover; object-position: 0 97.4%; }
+  .cs-bose .tablet { position: absolute; left: 99mm; top: 12mm; width: 54mm; background: var(--black); border-radius: 3.6mm; padding: 1.8mm; box-shadow: 0 3mm 7mm -2mm rgba(0,0,0,.4), inset 0 0 0 .35mm #333; }
+  .cs-bose .tablet .screen { border-radius: 2mm; overflow: hidden; height: 78mm; background: var(--white); }
   .cs-bose .tablet .screen img, .cs-bose .phone .screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .cs-bose .phone { left: 155.5mm; top: 26mm; width: 24mm; padding: 1.3mm; border-radius: 4.6mm; }
-  .cs-bose .phone .screen { height: 47mm; border-radius: 3.4mm; padding-top: 3.4mm; background: rgb(2,40,80); }
+  .cs-bose .phone { left: 157mm; top: 28mm; width: 22mm; padding: 1.3mm; border-radius: 4.6mm; }
+  .cs-bose .phone .screen { height: 44mm; border-radius: 3.4mm; padding-top: 3.4mm; background: rgb(2,40,80); }
   .cs-bose .phone .island { width: 7mm; height: 1.9mm; top: 1mm; }
   .cs-bose .captions { width: auto; }
   .cs-bose .bottom { grid-template-columns: 2.1fr 1fr; }
@@ -321,12 +323,12 @@
     <div class="stat">
       <div class="num">10</div>
       <div class="lbl">products delivered across web, desktop and mobile</div>
-      <div class="sub">A web dashboard, desktop and mobile apps, an online store, web pages for trade shows and products.</div>
+      <div class="sub">All part of the same Sony workplace software.</div>
     </div>
     <div class="stat">
       <div class="num">550<em>+</em></div>
       <div class="lbl">companies use the software today</div>
-      <div class="sub">Including Netflix, LEGO, Siemens, Nestlé and Mango.</div>
+      <div class="sub">Including Netflix, Hilton, Siemens, Nestlé and Mango.</div>
     </div>
   </div>
 
@@ -336,18 +338,18 @@
       <div class="map">
         <div class="head k">Your brief</div><div class="head v">What we did for Sony</div>
         <div class="k">Mobile demo</div><div class="v">Mobile apps, designed and built alongside the dashboard</div>
-        <div class="k">Ads Manager</div><div class="v">A data-heavy web dashboard: side menu, tables, charts, forms, live data</div>
+        <div class="k">Ads Manager</div><div class="v">A data-heavy web dashboard: tables, charts, forms, live data</div>
         <div class="k">Guided flow</div><div class="v">Step-by-step setup: conditions first, then actions</div>
       </div>
     </div>
     <div class="panel">
       <h3>What we delivered</h3>
       <ul class="delivered">
-        <li>The web dashboard and its 30+ pages</li>
+        <li>Web dashboard, 30+ pages</li>
         <li>Desktop and mobile apps</li>
         <li>An online store</li>
-        <li>Web pages for products and trade shows</li>
-        <li>A multi-year partnership, still ongoing</li>
+        <li>Product and trade show pages</li>
+        <li>Multi-year, ongoing partnership</li>
       </ul>
     </div>
   </div>
@@ -375,8 +377,8 @@
 
   <div class="cs-title">
     <div class="eyebrow">Sign-up platform, QR-coded print and live event screens</div>
-    <h1>We designed LEGO’s sign-up platform: from an in-store QR code to 250+ teams on the Champs-Élysées</h1>
-    <p class="subtitle">LEGO and the Comité Champs-Élysées held a giant building tournament in Paris. Sarani designed the campaign’s sign-up platform and its landing pages, built them with LEGO’s team, and created the posters, key visual and live event screens.</p>
+    <h1>We designed LEGO’s sign-up platform: from an in-store QR code to 250+ teams in Paris</h1>
+    <p class="subtitle">LEGO and the Comité Champs-Élysées held a giant building tournament in Paris. Sarani designed the sign-up platform and its landing pages, built them with LEGO’s team, and created the posters, key visual and event screens.</p>
   </div>
 
   <div class="hero">
@@ -396,20 +398,20 @@
     <div class="aerial"><img src="assets/lego/lego-photo-champs-elysees-aerienne.jpg" alt="Aerial view of the tournament on the Champs-Élysées"></div>
   </div>
   <div class="captions">
-    <span><b>Scan, then sign up:</b> the in-store QR code opens the sign-up platform on the phone; the same platform on desktop</span>
+    <span><b>Scan, then sign up:</b> the in-store QR code opens the platform on the phone, shown here on desktop too</span>
     <span><b>On the day:</b> the Champs-Élysées, from above</span>
   </div>
 
   <div class="stats">
     <div class="stat">
       <div class="num">19</div>
-      <div class="lbl">QR-coded posters for the Champs-Élysées heritage hunt</div>
-      <div class="sub">Each with its own code. Plus an in-store roll-up that opens the sign-up.</div>
+      <div class="lbl">QR-coded posters for the <span class="nw">Champs-Élysées</span> heritage hunt</div>
+      <div class="sub">Each with its own code. Plus an in-store <span class="nw">roll-up</span> that opens the sign-up.</div>
     </div>
     <div class="stat">
       <div class="num">3</div>
       <div class="lbl">screen sizes for the sign-up platform</div>
-      <div class="sub">Desktop, tablet and mobile: the same page, recomposed for each screen.</div>
+      <div class="sub">Desktop, tablet and mobile: the same platform, recomposed for each screen.</div>
     </div>
     <div class="stat">
       <div class="num">250<em>+</em></div>
@@ -511,7 +513,7 @@
     <div class="stat">
       <div class="num">21</div>
       <div class="lbl">pages from 7 templates</div>
-      <div class="sub">Home, countries, games, machines and contact, plus 8 country pages and 8 game pages.</div>
+      <div class="sub">5 main pages, plus 8 country pages and 8 game pages.</div>
     </div>
     <div class="stat">
       <div class="num">8</div>
@@ -534,7 +536,7 @@
       <h3>What we delivered</h3>
       <ul class="delivered">
         <li>Every page designed, desktop and mobile</li>
-        <li>The site, live on desktop and mobile</li>
+        <li>The whole site, live</li>
         <li>8 country catalogues set up</li>
         <li>8 game videos embedded</li>
         <li>One navigation for every screen</li>
