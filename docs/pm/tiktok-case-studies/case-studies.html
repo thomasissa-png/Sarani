@@ -188,6 +188,10 @@
   .cs-lego .aerial img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
   .cs-lego .captions { display: grid; grid-template-columns: 116mm 1fr; gap: 4mm; width: auto; }
   .cs-lego .panel .pic img { border-radius: 1.2mm; }
+  .cs-lego .bottom { grid-template-columns: 2fr 1fr; }
+  .cs-lego .map .k, .cs-lego .map .v { padding: 2.1mm 0; }
+  .cs-lego .map .head { padding-bottom: 1.6mm; }
+  .cs-lego .phone .screen { padding-top: 4.2mm; background: rgb(237,186,0); }
   /* ---------- Case study 03: Aristocrat ---------- */
   .logo-aristocrat { height: 6.2mm; display: block; }
   .cs-arist .stage { background: radial-gradient(70mm 50mm at 78% 25%, rgba(218,81,38,.12), transparent 70%), radial-gradient(60mm 40mm at 10% 100%, rgba(11,171,232,.07), transparent 70%), var(--n-50); }
@@ -204,14 +208,19 @@
   .delivered li:first-child::before { top: 1.7mm; }
 
   /* ---------- Case study 04: Bose ---------- */
-  .cs-bose .showcase { position: relative; margin-top: 6.5mm; height: 101mm; border-radius: 3.5mm; overflow: hidden;
+  .cs-bose .showcase { position: relative; margin-top: 6mm; height: 102mm; border-radius: 3.5mm; overflow: hidden;
     background: radial-gradient(80mm 50mm at 85% 20%, rgba(11,171,232,.13), transparent 70%), radial-gradient(70mm 40mm at 8% 100%, rgba(241,194,23,.10), transparent 70%), var(--n-50); }
-  .cs-bose .showcase .win { left: 6mm; top: 7.5mm; width: 170mm; }
+  .cs-bose .showcase .win { left: 6mm; top: 9mm; width: 86mm; }
+  .cs-bose .showcase .win img { height: 80mm; object-fit: cover; object-position: 0 92.9%; }
+  .cs-bose .tablet { position: absolute; left: 97mm; top: 13mm; width: 53.6mm; background: var(--black); border-radius: 3.6mm; padding: 1.8mm; box-shadow: 0 3mm 7mm -2mm rgba(0,0,0,.4), inset 0 0 0 .35mm #333; }
+  .cs-bose .tablet .screen { border-radius: 2mm; overflow: hidden; height: 72mm; background: var(--white); }
+  .cs-bose .tablet .screen img, .cs-bose .phone .screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .cs-bose .phone { left: 155.5mm; top: 26mm; width: 24mm; padding: 1.3mm; border-radius: 4.6mm; }
+  .cs-bose .phone .screen { height: 47mm; border-radius: 3.4mm; padding-top: 3.4mm; background: rgb(2,40,80); }
+  .cs-bose .phone .island { width: 7mm; height: 1.9mm; top: 1mm; }
   .cs-bose .captions { width: auto; }
-  .cs-bose .markets { display: grid; grid-template-columns: 1fr auto; gap: 1.8mm; align-items: stretch; }
-  .cs-bose .markets .stack { display: grid; grid-template-rows: auto auto; gap: 1.8mm; }
-  .cs-bose .markets img { display: block; width: 100%; height: auto; border-radius: 1.2mm; }
-  .cs-bose .markets .mob { width: 17mm; display: flex; align-items: center; }
+  .cs-bose .bottom { grid-template-columns: 2.1fr 1fr; }
+  .cs-bose .panel .pic img { border-radius: 1.2mm; }
 </style>
 </head>
 <body>
@@ -364,7 +373,7 @@
   <div class="cs-title">
     <div class="eyebrow">Campaign website, QR-coded print and live event screens</div>
     <h1>From QR codes on print to 250+ teams on the Champs-Élysées</h1>
-    <p class="subtitle">LEGO and the Comité Champs-Élysées held a giant building tournament on the Champs-Élysées in Paris. Sarani designed the campaign website and its landing pages, built them with LEGO’s team, and created the posters, the key visual and the screens shown live on the day.</p>
+    <p class="subtitle">LEGO and the Comité Champs-Élysées held a giant building tournament in Paris. Sarani designed the campaign site and its landing pages, built them with LEGO’s team, and created the posters, key visual and live event screens.</p>
   </div>
 
   <div class="hero">
@@ -385,13 +394,13 @@
   </div>
   <div class="captions">
     <span><b>Scan, then sign up:</b> the QR code in store opens the sign-up page, on desktop and mobile</span>
-    <span><b>On the day:</b> the tournament, from the Arc de Triomphe down</span>
+    <span><b>On the day:</b> the Champs-Élysées, from above</span>
   </div>
 
   <div class="stats">
     <div class="stat">
       <div class="num">19</div>
-      <div class="lbl">QR-coded posters, each with its own code</div>
+      <div class="lbl">QR-coded posters, one code each</div>
       <div class="sub">One scan from the street to the phone. Plus an in-store roll-up opening the sign-up.</div>
     </div>
     <div class="stat">
@@ -412,16 +421,16 @@
       <div class="map">
         <div class="head k">Your brief</div><div class="head v">What we did for LEGO</div>
         <div class="k">QR code entry</div><div class="v">QR codes on posters and in store, opening on the phone</div>
-        <div class="k">Microsite</div><div class="v">A campaign sign-up site, designed for every screen</div>
-        <div class="k">Guided flow</div><div class="v">A three-step journey with a countdown and a call to action</div>
-        <div class="k">Presenter Mode</div><div class="v">13 screens shown live during the event, round after round</div>
-        <div class="k">Mobile demo</div><div class="v">The sign-up page recomposed for the phone, in one column</div>
+        <div class="k">Microsite</div><div class="v">A sign-up site, designed for every screen</div>
+        <div class="k">Guided flow</div><div class="v">Three steps, a countdown and a call to action</div>
+        <div class="k">Presenter Mode</div><div class="v">13 screens shown live, round after round</div>
+        <div class="k">Mobile demo</div><div class="v">The sign-up page recomposed for the phone</div>
       </div>
     </div>
     <div class="panel">
       <h3>QR codes on print</h3>
-      <div class="pic"><img src="assets/lego/lego-affiches-codes-variantes.jpg" alt="Four of the 19 QR-coded posters, each with its own code"></div>
-      <p>4 of the 19 posters for the heritage hunt run by the Comité Champs-Élysées, co-organiser of the event. Each has its own code under the QR code.</p>
+      <div class="pic"><img src="assets/lego/lego-affiches-codes-2-variantes.jpg" alt="Two of the 19 QR-coded posters, each with its own code"></div>
+      <p>2 of the 19 posters for the heritage hunt run by the Comité Champs-Élysées, the event’s co-organiser. Each has its own code.</p>
     </div>
   </div>
 
@@ -562,11 +571,18 @@
   <div class="showcase">
     <div class="win">
       <div class="bar"><i></i><i></i><i></i></div>
-      <img src="assets/bose/bose-new-featured-showcase-desktop.jpg" alt="Bose product showcase, New and Featured page">
+      <img src="assets/bose/figma-bose-brand-page-desktop.jpg" alt="Bose brand page, desktop">
+    </div>
+    <div class="tablet"><div class="screen"><img src="assets/bose/figma-bose-brand-page-tablet.jpg" alt="Bose brand page, tablet"></div></div>
+    <div class="phone">
+      <div class="screen">
+        <span class="island"></span>
+        <img src="assets/bose/figma-bose-brand-page-mobile.jpg" alt="Bose brand page, mobile">
+      </div>
     </div>
   </div>
   <div class="captions">
-    <span><b>The New &amp; Featured page:</b> browse by category or by colour, then each product with its own module and call to action</span>
+    <span><b>One page, three screens:</b> the Bose brand page as we designed it for desktop, tablet and mobile</span>
   </div>
 
   <div class="stats">
@@ -577,7 +593,7 @@
     </div>
     <div class="stat">
       <div class="num">3</div>
-      <div class="lbl">screen sizes, set by the platform</div>
+      <div class="lbl">screen sizes, each one designed</div>
       <div class="sub">Desktop, tablet and mobile. No scripts, no custom fonts, a fixed menu.</div>
     </div>
     <div class="stat">
@@ -594,21 +610,15 @@
         <div class="head k">Your brief</div><div class="head v">What we did for Bose</div>
         <div class="k">Faithful simulation</div><div class="v">Pages designed inside another platform’s interface</div>
         <div class="k">Platform rules</div><div class="v">No scripts, no custom fonts, a fixed menu, 3 screen sizes</div>
-        <div class="k">Product demo</div><div class="v">Browse by category and colour, a call to action per product</div>
-        <div class="k">Clickable prototype</div><div class="v">An interactive prototype, reviewed by Bose’s Creative Director</div>
-        <div class="k">Mobile demo</div><div class="v">Visuals recomposed for mobile, not just cropped</div>
+        <div class="k">Product demo</div><div class="v">Browse by category or colour, then by product</div>
+        <div class="k">Clickable prototype</div><div class="v">Interactive prototype, reviewed by Bose’s Creative Director</div>
+        <div class="k">Mobile demo</div><div class="v">The same page recomposed for the phone</div>
       </div>
     </div>
     <div class="panel">
-      <h3>Across Europe</h3>
-      <div class="markets">
-        <div class="stack">
-          <img src="assets/bose/bose-market-norway-desktop.jpg" alt="Bose visual, desktop version">
-          <img src="assets/bose/bose-market-sweden-header.jpg" alt="Bose page header">
-        </div>
-        <div class="mob"><img src="assets/bose/bose-market-norway-mobile.jpg" alt="Bose visual, mobile version"></div>
-      </div>
-      <p>The same Bose visuals, adapted for other European markets.</p>
+      <h3>The live showcase</h3>
+      <div class="pic"><img src="assets/bose/bose-new-featured-showcase-desktop.jpg" alt="Bose New and Featured page, live"></div>
+      <p>The New &amp; Featured page: browse by category or by colour, with a module and a call to action for each product.</p>
     </div>
   </div>
 
